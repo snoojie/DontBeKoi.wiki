@@ -29,8 +29,35 @@ A git fork is when you make a copy of the project. You can make all the changes 
 
 Congrats. You have forked the Don't Be Koi git repo.
 
+Notice how the original project had URL https://github.com/snoojie/DontBeKoi, and that your forked repo has URL https://github.com/<YOUR USERNAME>/DontBeKoi. Same project name, but you own this forked project!
+
 ## Setup your local environment
-TODO
+Open Visual Studio Code. This is an IDE (integrated development environment). It's like MS Word or Notepad for programmers.
+
+When VSCode opens, click Open Folder...
+[[images/vsCodeOpenFolder]]
+
+Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing else inside it. Then click Select Folder. VS Code will reload and show your folder and its files on the left. Of course, there are no files left, so there's no files to show. In the sample image below, I named my new folder dontBeKoiFork.
+[[images/vsCodeLoadedFolder]]
+
+Now we need to get the code from the forked git repo to this new folder you made. You can do this by "cloning" that git repo. We will do this through a terminal.
+
+In VS Code, click Terminal in the top menu, then click New Terminal.
+[[images/vsCodeNewTerminal]]
+
+There will now be a terminal at the bottom of VS Code. I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I circled where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and Powershell. Most, if not all, of the commands used in this guide will work in any terminal, however if it doesn't work for you check that you are using bash.
+[[images/vsCodeOpenTerminal]]
+
+If you aren't using bash and want to switch, click on the down arrow then select the terminal you want to use. 
+[[images/vsCodeChangeTerminal]]
+
+Back to git cloning. We want to clone the forked git repo into the new folder we made. In the terminal, enter
+```bash
+git clone https://github.com/<YOUR USERNAME>/DontBeKoi .
+```
+
+In VS code, you should now see a bunch of folders and files on the left hand side. 
+[[images/vsCodeGitClone]]
 
 ## Code your new command
 TODO
