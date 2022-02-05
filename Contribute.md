@@ -1,5 +1,3 @@
-# Contribute to Don't Be Koi bot
-
 This guide will walk you through on how to add new commands to the Don't Be Koi bot. 
 
 Short version: 
@@ -10,14 +8,14 @@ Short version:
 Long version: 
 If the short version didn't make sense, this guide is for you. You aren't able to modify the project directly. Instead, you make a copy of this project, make your changes, then send me those changes. If I like it, I'll add your changes to the project.
 
-## Prerequisites
+# Prerequisites
 
 These are the tools I use. But, use whatever you want. The guide however references these tools.
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
 - [Your own github account](https://github.com/signup)
 
-## Fork
+# Fork
 
 Since you can't modify the project directly, you need to make a copy of it. You can make all the changes you want without effecting the official project. After all, it's a copy, and it's yours. Do whatever.
 
@@ -34,7 +32,7 @@ Congrats. You have forked the Dont Be Koi repo.
 
 Notice how the original project had URL https://github.com/snoojie/DontBeKoi, and that your forked repo has URL https://github.com/<YOUR USERNAME>/DontBeKoi. Same project name, but you own this forked project!
 
-## Setup your local environment
+# Setup your local environment
 Open Visual Studio Code. This is an IDE (integrated development environment). It's like MS Word or Notepad for programmers.
 
 When VSCode opens, click Open Folder...
@@ -62,8 +60,8 @@ git clone https://github.com/<YOUR USERNAME>/DontBeKoi .
 In VS code, you should now see a bunch of folders and files on the left hand side. 
 [[images/vsCodeGitClone]]
 
-## Code your new command
+# Code your new command
 TODO
 
-## Submit a pull request
+# Submit a pull request
 TODO
