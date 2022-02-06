@@ -20,7 +20,7 @@ Click Create. The page will reload to show information about your new discord ap
 
 Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file and paste the application ID for `CLIENT_ID`. If you're wondering why the two names, application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID. Same thing.
 
-Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`. Your `.env` file should now look something like this. Note, I used fake ID and token, I see you troublemaker.
+Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`. Your `.env` file should now look something like this. Note, I used fake ID and token; I see you troublemaker.
 
 [[images/envBot.png]]
 
@@ -28,7 +28,7 @@ Back to the browser, click Bot on the left. Click Add Bot on the right. Discord 
 
 You'll need a discord server to test your bot in. I recommend creating a new one.
 
-Go to https://discord.com/channels/@me and click the plus icon on the left. A `Create a server` dialog will open. Click `Create My Own`. Click `For me and my friends`. Enter a name for the server. It can be anything you want. I named mine BoogerBot Spam. Your new server should be open now.
+Go to https://discord.com/channels/@me and click the plus icon on the left. A dialog will open. Click `Create My Own`. Click `For me and my friends`. Enter a name for the server. It can be anything you want. I named mine BoogerBot Spam. Your new server should open now.
 
 [[images/discordServerNew.png]]
 
@@ -73,9 +73,14 @@ So, in my case, I did:
 create database dontbekoi;
 ```
 
+Note you can see the list of databases you have so far with the following command.
+```bash
+\l
+```
+
 [[images/psqlCreateDatabase.png]]
 
-While here, create a second database for testing. You can name it whatever, but I named mine dontbekoitest
+While here, create a second database to be used for unit testing. You could technically use the same database, but running tests will clear all data so you'll lose data like your users. If you decide to make a second database (you should), you can name it whatever. I named mine dontbekoitest.
 ```bash
 create database dontbekoi;
 ```
@@ -90,6 +95,7 @@ Go back to your `.env` file. If you installed postgreSQL with defaults and used 
 DATABASE_URL=postgres://postgres:<YOUR PASSWORD>@localhost:5432/dontbekoi
 TEST_DATABASE_URL=postgres://postgres:<YOUR PASSWORD>@localhost:5432/dontbekoitest
 ```
+Change the port, database names, etc, if you used something different.
 
 Your `.env` file should look something like this now:
 
@@ -101,7 +107,7 @@ Finally the last config step! In order to read google spreadsheets, you will nee
 
 Open the Google API Console. https://console.developers.google.com/
 
-If this is your first time using the Console, you'll get a dialog welcoming you. Agree to the terms and click Agree and Continue. Everywhere you'll see suggestions of paid for services, credit cards, trails, etc. Don't worry. What we are doing is free. You don't need a credit card. You don't need a free trial. This is permanently free.  
+If this is your first time using the Console, you'll get a dialog welcoming you. Agree to the terms and click Agree and Continue. Everywhere you'll see suggestions of paid for services, credit cards, trials, etc. Don't worry. What we are doing is free. You don't need a credit card. You don't need a free trial. This is permanently free.  
 
 [[images/googleConsoleWelcome.png]]
 
@@ -111,11 +117,13 @@ At the top of the page, click Select a project.
 
 This will open a dialog box with a list of projects. Make a new project by clicking Add Project on the top right. 
 
-Enter any name you want for the bot. I named mine Booger Bot. If this is your first time in the console, leave the organization as the default. Click Create.
+Enter any name you want for the project. I named mine Booger Bot. If this is your first time in the console, leave the organization as the default. Click Create.
+
+[[images/googleNewProject.png]]
 
 The page will reload. You'll have a notification dialog pop up on the top right. When the new project is ready, you can click Select project.
 
-[[images/googleNewProject.png]]
+[[images/googleNotification.png]]
 
 You should now see the project select at the top.
 
