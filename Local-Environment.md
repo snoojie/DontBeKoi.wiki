@@ -173,6 +173,6 @@ One last thing though, you need to enable Google Sheets API for the Google proje
 
 In the search box, type `Sheets` and hit enter. You should see a result for Google Sheets API.
 
-[[images/googleSheetsApi]]
+[[images/googleSheetsApi.png]]
 
 Click on the Google Sheets API result. Click the Enable button.
