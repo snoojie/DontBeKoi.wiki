@@ -80,29 +80,17 @@ Congrats. You got the code onto your computer.
 
 [[Check out the wiki page on this.|Local-Environment]]
 
-# Code your new command
+# Deploy
 
-## Install node libraries
+You have the code. You have your environment variables set up. Time to finally deploy and interact with your bot. 
 
-You have the code. You have your environment variables set up. Just one more thing: Install libraries this project relies on. This is a node project, so there's a handy command to install everything. Type the following in VS Code's terminal.
+[[Check out the wiki page on deployment.|Deploy]]
 
-```bash
-npm install
-```
+# Create a new command
 
-Curious how it knows what to get? The project is a node project. So, it has file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run.
+Finally! Your bot is running if you've been following the guide. So, how do you actually create a new slash command?
 
-## Create a new command
-
-Finally! 
-
-Let's take a quick look at the project structure. There's a directory `src` where all the code lives. 
-
-[[images/src]]
-
-[[images/npmInstall.png]]
-
-todo
+[[Check out the dedicated wiki on making a Hello World slash command.|Hello-World]]
 
 # Updating your fork
 
