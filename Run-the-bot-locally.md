@@ -25,7 +25,7 @@ Open VS code. Then click Open Folder...
 
 [[images/vsCodeOpenFolder.png]]
 
-Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing inside it. For the images in this project, I made a new folder called dontBeKoiFork, but you can name it whatever you want. 
+Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing inside it. For the images in this project, I made a new folder called `dontBeKoiFork`, but you can name it whatever you want. 
 
 Click Select Folder. VS Code will reload and show your folder and its files on the left. Of course, there are no files yet as this is just an empty folder. Eventually, all the code for the program will be here in this new folder.
 
@@ -77,7 +77,7 @@ Congrats. You have forked the DontBeKoi git repository.
 
 Notice how the original repo had URL `https://github.com/snoojie/DontBeKoi`, and that your forked repo has URL `https://github.com/<YOUR USERNAME>/DontBeKoi`. Same project name, but you own this forked repo so it will have your username instead of mine.
 
-Don't worry about accidentally changing any files in the official repo. You can't. Do whatever you want with this fork. It's 100% yours.
+Don't worry about accidentally changing any files in the original repo. You can't. Do whatever you want with this fork. It's 100% yours.
 
 ## Clone
 
@@ -95,9 +95,43 @@ In VS code, you should now see a bunch of folders and files on the left hand sid
 
 Congrats. You got the code onto your computer.
 
+# Install dependencies
+
+Most projects depend on other projects. That is, us developers use code that other developers have already written. DontBeKoi is no different. 
+
+Install the dependencies by entering the following command into the terminal.
+
+```bash
+npm install
+```
+
+This will take a while. Enjoy a coffee. Or don't, coffee is gross. Get some ice cream.
+
+When it's done, you should see something like this:
+
+[[images/npmInstall.png]]
+
+Curious how it knows what to get? This project is a node project. All node projects have a file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run. These libraries were downloaded to a new directory node_modules/.
+
+# Environment variables
+
+This program involves configuration that will be different for everyone. For example, you will be using your own discord server, not one of mine, to test your bot with.
+
+In VS Code, there will be a file `.env.sample`. Open it. 
+
+[[images/envSample]]
+
+You need to provide values for each item there. The following sections in the guide will show you how to do that.
+
+First though, you need to make a new env file. This file is, as the name implies, only a sample. The program doesn't even read it. The program instead looks for `.env` file which you need to make. Create a copy of `.env.sample` and save it as `.env`. You can do this in VS code by clicking on the file `.env.sample`, copying it via Ctrl+C, then pasting via Ctrl+V. This creates `.env copy.sample`. Right click the new `.env copy.sample` file then click Rename. Enter `.env`.
+
+[[images/emptyEnv.png]]
+
 # Create a discord server
 
-# Create discord app and bot
+You need a discord server for your bot to log into. 
+
+# Create discord bot
 
 # Invite your discord bot to your discord server
 
