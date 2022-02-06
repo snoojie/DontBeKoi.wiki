@@ -176,3 +176,5 @@ In the search box, type `Sheets` and hit enter. You should see a result for Goog
 [[images/googleSheetsApi.png]]
 
 Click on the Google Sheets API result. Click the Enable button.
+
+Now you're done!
