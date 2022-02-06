@@ -67,7 +67,7 @@ If you aren't using bash and want to switch, click on the down arrow then select
 Finally you can clone your repo. The command below will clone it into the new folder you made (dontBeKoiFork in the images). In the terminal, enter
 
 ```bash
-git clone https://github.com/<YOUR USERNAME>/DontBeKoi .
+git clone https://github.com/<YOUR USERNAME>/DontBeKoi.git .
 ```
 
 In VS code, you should now see a bunch of folders and files on the left hand side. 
@@ -103,6 +103,24 @@ Let's take a quick look at the project structure. There's a directory `src` wher
 [[images/npmInstall.png]]
 
 todo
+
+# Updating your fork
+
+Your fork is only a copy of the official repo at a specific point in time. Eventually, the original repo will have updates that your fork won't have. Occasionally you will want to add these changes to your fork so your project is up to date.
+
+Tell your git about the original repo. We will call it `upstream`. In VS Code terminal, enter the following command.
+
+```bash
+git remote add upstream https://github.com/snoojie/DontBeKoi.git
+```
+
+todo
+```bash
+git fetch upstream
+git checkout main
+git merge upstream/master
+```
+
 
 # Submit a pull request
 
