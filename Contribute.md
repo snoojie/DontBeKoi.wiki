@@ -131,9 +131,20 @@ create database dontbekoi;
 
 [[images/psqlCreateDatabase]]
 
-That's it. The code will create the tables and data you need. Type the following command below to exit psql.
+While here, create a second database for testing. You can name it whatever, but I named mine dontbekoitest
+```bash
+create database dontbekoi;
+```
+
+We're done using psql. Type the following command to exit.
 ```bash
 \q
+```
+
+Go back to your `.env` file. If you installed postgreSQL with defaults and used the same names I did, you can set your database URLs to the following: 
+```
+DATABASE_URL=postgres://postgres:<YOUR PASSWORD>@localhost:5432/dontbekoi
+TEST_DATABASE_URL=postgres://postgres:<YOUR PASSWORD>@localhost:5432/dontbekoitest
 ```
 
 # Code your new command
