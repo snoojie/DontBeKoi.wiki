@@ -10,14 +10,15 @@ If the short version didn't make sense, this guide is for you. You aren't able t
 
 # Prerequisites
 
-These are the tools I use. But, use whatever you want. The guide however references these tools.
+These are the tools I use. Use whatever you want, but this guide references these.
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
 - [Your own github account](https://github.com/signup)
+- [Your own discord account; very strange you're here if you don't have one](https://discord.com/register)
 
 # Fork
 
-Since you can't modify the project directly, you need to make a copy of it. You can make all the changes you want without effecting the official project. After all, it's a copy, and it's yours. Do whatever.
+Since you can't modify the project directly, you need to make a copy of it. You can make all the changes you want without effecting the official project. After all, it's a copy, and it's yours to do whatever with.
 
 That copy is called a fork.
 
@@ -25,25 +26,24 @@ To fork:
 
 - Login to your github account https://github.com/login 
 - Go to the project's github page https://github.com/snoojie/DontBeKoi and click Fork on the top right. 
-
 [[images/gitFork.png]]
 
-Congrats. You have forked the Dont Be Koi repo.
+Congrats. You have forked the Dont Be Koi git repository.
 
-Notice how the original project had URL https://github.com/snoojie/DontBeKoi, and that your forked repo has URL https://github.com/<YOUR USERNAME>/DontBeKoi. Same project name, but you own this forked project!
+Notice how the original repo had URL https://github.com/snoojie/DontBeKoi, and that your forked repo has URL https://github.com/<YOUR USERNAME>/DontBeKoi. Same project name, but you own this forked repo it will have your username.
 
-# Setup your local environment
-Open Visual Studio Code. This is an IDE (integrated development environment). It's like MS Word or Notepad for programmers.
+# Clone
+You made a copy of the git repository. Now you need the code from that copy so you can actually write some code. You do this by "cloning".
 
-When VSCode opens, click Open Folder...
+But, before we clone, let's set up Visual Studio Code. It's an IDE (integrated development environment). It's like MS Word or Notepad for programmers.
+
+Open VS code. When it does, click Open Folder...
 [[images/vsCodeOpenFolder]]
 
-Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing else inside it. Then click Select Folder. VS Code will reload and show your folder and its files on the left. Of course, there are no files yet, this is just an empty folder, so there's no files to show. In the sample image below, I named my new folder dontBeKoiFork.
+Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing inside it. For the images in this project, I made a new folder called dontBeKoiFork, but you can name it whatever you want. Then, click Select Folder. VS Code will reload and show your folder and its files on the left. Of course, there are no files yet, this is just an empty folder, so there's no files to show.
 [[images/vsCodeLoadedFolder]]
 
-Now we need to get the code from the forked repo to this new folder you made. You can do this by "cloning" that git repo. We will do this through a terminal.
-
-In VS Code, click Terminal in the top menu, then click New Terminal.
+You can execute git commands through a terminal, which you can open in VS Code. In VS Code, click Terminal in the top menu, then click New Terminal.
 [[images/vsCodeNewTerminal]]
 
 There will now be a terminal at the bottom of VS Code. I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I circled where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and Powershell. Most, if not all, of the commands used in this guide will work in any terminal, however if it doesn't work for you check that you are using bash.
@@ -52,13 +52,38 @@ There will now be a terminal at the bottom of VS Code. I use Git Bash as my term
 If you aren't using bash and want to switch, click on the down arrow then select the terminal you want to use. Click Git Bash.
 [[images/vsCodeChangeTerminal]]
 
-Back to git cloning. We want to clone the forked git repo into the new folder we made. In the terminal, enter
+Finally you can clone your repo. The command below will clone it into the new folder you made (dontBeKoiFork in the images). In the terminal, enter
 ```bash
 git clone https://github.com/<YOUR USERNAME>/DontBeKoi .
 ```
 
 In VS code, you should now see a bunch of folders and files on the left hand side. 
 [[images/vsCodeGitClone]]
+
+Congrats. You got the code onto your computer.
+
+# Setup your local environment
+For many development projects, there's configuration you'll need to set that's custom just to you. To see everything you need to configure, open the file `.env.sample`. This is a sample environment file. All these values need to be set in order for the bot to work.
+[[images/vsCodeEnvSample]]
+
+The program doesn't actually look at `.env.sample`. Instead, it looks for the file `.env`, which doesn't exist. Since it's custom, you'll need to make it. Make a copy of the `.env.sample` file and rename it to `.env`. You can do this in VS Code. In the left panel with the list of all files, click on `.env.sample`. Copy it by pressing Ctrl+C. Then paste it via Ctrl+V. This creates `.env copy.sample`. Right click the new `.env copy.sample` file then click Rename. Enter `.env'.
+[[images/emptyEnv]]
+
+Let's go through each config item below.
+
+## Create a bot.
+
+Each discord bot has its own ID and token. Think of them as a username and password. When you sign in to something like discord or your email, you have your own username and password. Similar idea here. If I shared the official Dont Be Koi bot's username and password (ID and token) with you, that would like sharing my email's password with you. Bad news. So, you'll need to make your own bot with its own ID and token.
+
+Open the Discord Developer Portal. https://discord.com/developers/applications Click New Application top right. An application is like a container for the bot. A dialog will pop up asking for a name. Name it anything you want! For this guide, I named mine Booger Bot.
+[[images/boogerBot]]
+
+Click Create. The page will reload to show information about your new discord application. 
+
+Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file and paste the application ID for `CLIENT_ID`. If you're wondering why the two names, application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID.
+
+Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`. Your `.env` file should now look something like this. Note, I used fake ID and token, I see you thief.
+[[images/envBot]]
 
 # Code your new command
 TODO
