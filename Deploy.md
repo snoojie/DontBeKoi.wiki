@@ -16,6 +16,10 @@ You have the code. You have your environment variables set up. Just one more thi
 npm install
 ```
 
+This will take a while. When it's done, you should see something like this:
+
+[[images/npmInstall.png]]
+
 Curious how it knows what to get? All node projects have a file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run.
 
 # Deploy
@@ -29,6 +33,8 @@ In VS Code terminal, run the following command
 ```bash
 npm run prod
 ```
+
+This may take a while.
 
 ## Dev deployment
 
