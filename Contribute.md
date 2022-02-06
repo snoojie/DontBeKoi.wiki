@@ -65,6 +65,7 @@ If you aren't using bash and want to switch, click on the down arrow then select
 ## Git cloning 
 
 Finally you can clone your repo. The command below will clone it into the new folder you made (dontBeKoiFork in the images). In the terminal, enter
+
 ```bash
 git clone https://github.com/<YOUR USERNAME>/DontBeKoi .
 ```
@@ -81,7 +82,27 @@ Congrats. You got the code onto your computer.
 
 # Code your new command
 
-TODO
+## Install node libraries
+
+You have the code. You have your environment variables set up. Just one more thing: Install libraries this project relies on. This is a node project, so there's a handy command to install everything. Type the following in VS Code's terminal.
+
+```bash
+npm install
+```
+
+Curious how it knows what to get? The project is a node project. So, it has file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run.
+
+## Create a new command
+
+Finally! 
+
+Let's take a quick look at the project structure. There's a directory `src` where all the code lives. 
+
+[[images/src]]
+
+[[images/npmInstall.png]]
+
+todo
 
 # Submit a pull request
 
