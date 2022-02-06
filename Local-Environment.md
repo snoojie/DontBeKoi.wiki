@@ -166,3 +166,13 @@ At the top, click +Create Credentials, then API key.
 A dialog will open with your new Google API key. Copy this value. Go back to your `.env` file. Paste this value to `GOOGLE_API_KEY`. Your `.env` file should now be completely filled out.
 
 [[images/envDone.png]]
+
+One last thing though, you need to enable Google Sheets API for the Google project. On the left side, click Enabled APIs & services. At the top, click + Enable APIs and Services.
+
+[[images/googleEnableApi.png]]
+
+In the search box, type `Sheets` and hit enter. You should see a result for Google Sheets API.
+
+[[images/googleSheetsApi]]
+
+Click on the Google Sheets API result. Click the Enable button.
