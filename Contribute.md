@@ -13,6 +13,7 @@ If the short version didn't make sense, this guide is for you. You aren't able t
 These are the tools I use. Use whatever you want, but this guide references these.
 
 - [Visual Studio Code](https://code.visualstudio.com/download)
+- [PostgreSQL](https://www.postgresql.org/download/windows/)
 - [Your own github account](https://github.com/signup)
 - [Your own discord account; very strange you're here if you don't have one](https://discord.com/register)
 
@@ -107,6 +108,33 @@ Go back to your `.env` file. Paste the ID to `GUILD_ID`. Generally, you'll see d
 [[images/envGuildId]]
 
 ## Database
+
+Dont Be Koi uses a database to store data about discord users and their Google spreadsheets, and also to store all the patterns and kois. The official database uses postgreSQL. You could use another type, but I don't guarantee it will work. Whether this database runs on your computer or elsewhere is up to you. Personally I develop with a database on my own computer, so I am writing this section on how to make a local postgreSQL database. I am assuming you installed postgreSQL with default options and a password of your choosing. If you customized it, or forgot your password, uh, have fun!
+
+In VS Code, in a terminal, enter the following
+```bash
+psql -U postgres
+```
+
+It will ask you for your password. Enter whatever it is.
+[[images/psqlLogin]]
+
+Create a database. You can name it whatever you want. I'll name mine `dontbekoi`. Enter
+```bash
+create database <whatever name you want>;
+```
+
+So, in my case, I did:
+```bash
+create database dontbekoi;
+```
+
+[[images/psqlCreateDatabase]]
+
+That's it. The code will create the tables and data you need. Type the following command below to exit psql.
+```bash
+\q
+```
 
 # Code your new command
 TODO
