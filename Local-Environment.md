@@ -12,13 +12,13 @@ Let's go through each config item below.
 
 Each discord bot has its own ID and token. Think of them as a username and password. When you sign in to something like discord or your email, you have your own username and password. Similar idea here. If I shared the official Dont Be Koi bot's username and password (ID and token) with you, that would like sharing my email's password with you. Bad news. So, you'll need to make your own bot with its own ID and token.
 
-Open the Discord Developer Portal. https://discord.com/developers/applications Click New Application top right. An application is like a container for the bot. A dialog will pop up asking for a name. Name it anything you want! For this guide, I named mine Booger Bot.
+Open the Discord Developer Portal. https://discord.com/developers/applications Click New Application top right. An application is like a container for the bot. A dialog will pop up asking for a name. Name it anything you want. For this guide, I named mine Booger Bot (thanks Whyte for the name).
 
 [[images/boogerBot.png]]
 
 Click Create. The page will reload to show information about your new discord application. 
 
-Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file and paste the application ID for `CLIENT_ID`. If you're wondering why the two names, application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID.
+Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file and paste the application ID for `CLIENT_ID`. If you're wondering why the two names, application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID. Same thing.
 
 Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`. Your `.env` file should now look something like this. Note, I used fake ID and token, I see you troublemaker.
 
