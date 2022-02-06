@@ -16,6 +16,7 @@ These are the tools I use. Use whatever you want, but this guide references thes
 - [PostgreSQL](https://www.postgresql.org/download/windows/)
 - [Your own github account](https://github.com/signup)
 - [Your own discord account; very strange you're here if you don't have one](https://discord.com/register)
+- [Your own google account; do you really not have one?](https://accounts.google.com/signup)
 
 # Fork
 
@@ -146,6 +147,41 @@ Go back to your `.env` file. If you installed postgreSQL with defaults and used 
 DATABASE_URL=postgres://postgres:<YOUR PASSWORD>@localhost:5432/dontbekoi
 TEST_DATABASE_URL=postgres://postgres:<YOUR PASSWORD>@localhost:5432/dontbekoitest
 ```
+
+Your `.env` file should look something like this now:
+[[images/envDatabase]]
+
+## Google API Key
+
+Finally the last config step! In order to read google spreadsheets, you will need an API key from Google.
+
+Open the Google API Console. https://console.developers.google.com/
+
+If this is your first time using the Console, you'll get a dialog welcoming you. Agree to the terms and click Agree and Continue. Everywhere you'll see suggestions of paid for services, credit cards, trails, etc. Don't worry. What we are doing is free. You don't need a credit card. You don't need a free trial. This is permanently free.  
+
+[[images/googleConsoleWelcome]]
+
+At the top of the page, click Select a project.
+[[images/googleSelectProject]]
+
+This will open a dialog box with a list of projects. Make a new project by clicking Add Project on the top right. 
+
+Enter any name you want for the bot. I named mine Booger Bot. If this is your first time in the console, leave the organization as the default. Click Create.
+
+The page will reload. You'll have a notification dialog pop up on the top right. When the new project is ready, you can click Select project.
+[[images/googleNewProject]]
+
+You should now see the project select at the top.
+[[images/googleCreatedProject]]
+
+On the left hand side, hover over Api & Services, then click Credentials.
+[[images/googleCreds]]
+
+At the top, click +Create Credentials, then API key.
+[[images/googleCreateCreds]]
+
+A dialog will open with your new Google API key. Copy this value. Go back to your `.env` file. Paste this value to `GOOGLE_API_KEY`. Your `.env` file should now be completely filled out.
+[[images/envDone]]
 
 # Code your new command
 TODO
