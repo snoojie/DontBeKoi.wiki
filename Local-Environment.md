@@ -54,7 +54,7 @@ Back to the browser, click Bot on the left. Click Add Bot on the right. Discord 
 
 Now it's time to invite your bot to your discord server. To do that, you need to generate an invite link.
 
-Back in the browser, on the left side click OAuth2. This will expand that list and underneath OAuth2, click URL Generator.
+Back in the browser, on the left side click OAuth2. This will expand that list. Underneath OAuth2, click URL Generator.
 
 In the main area, under Scopes, check `bot` and `application.commands`.
 
