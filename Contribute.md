@@ -1,4 +1,4 @@
-This guide will walk you through on how to add new commands to the Don't Be Koi bot. 
+This test... guide will walk you through on how to add new commands to the Don't Be Koi bot. 
 
 Short version: 
 - fork the project
