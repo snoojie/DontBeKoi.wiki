@@ -82,8 +82,31 @@ Click Create. The page will reload to show information about your new discord ap
 
 Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file and paste the application ID for `CLIENT_ID`. If you're wondering why the two names, application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID.
 
-Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`. Your `.env` file should now look something like this. Note, I used fake ID and token, I see you thief.
+Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`. Your `.env` file should now look something like this. Note, I used fake ID and token, I see you troublemaker.
 [[images/envBot]]
+
+## Create a discord server
+
+You'll need a discord server to test your bot in. I recommend creating a new one.
+
+Go to https://discord.com/channels/@me and click the plus icon on the left. A `Create a server` dialog will open. Click `Create My Own`. Click `For me and my friends`. Enter a name for the server. It can be anything you want. I named mine BoogerBot Spam. Your new server should be open now.
+[[images/discordServerNew]]
+
+Every discord server has a unique ID. You'll need this new server's ID. But, by default, discord hides IDs since most people don't care. You need to tell discord to unhide it. Click on the gear icon near your username on the bottom left. This will open User Settings.
+[[images/discordUserSettings]]
+
+On the left, under App Settings, click Advanced. On the main page, make sure Developer Mode is turned on.
+[[images/discordDeveloperMode]]
+
+Exit the user settings by clicking the X on the top right.
+
+Now, you can get server IDs. Find your new server on the left hand side. Right click on it, and at the bottom click Copy ID.
+[[images/discordCopyId]]
+
+Go back to your `.env` file. Paste the ID to `GUILD_ID`. Generally, you'll see discord servers referred to as "guilds".
+[[images/envGuildId]]
+
+## Database
 
 # Code your new command
 TODO
