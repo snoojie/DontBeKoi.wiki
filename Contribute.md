@@ -125,77 +125,77 @@ In VS Code, there will be a file `.env.sample`. Open it.
 
 You need to provide values for each item there. The following sections in the guide will show you how to do that.
 
-First though, you need to make a new env file. This file is, as the name implies, only a sample. The program doesn't even read it. The program instead looks for `.env` file which you need to make. Create a copy of `.env.sample` and save it as `.env`. You can do this in VS code by clicking on the file `.env.sample`, copying it via Ctrl+C, then pasting via Ctrl+V. This creates `.env copy.sample` file. Right click on the new file, click Rename, and enter `.env`.
+First though, you need to make a new env file. This file is, as the name implies, only a sample. The program doesn't even read it. The program instead looks for a file named `.env` which you need to make. Create a copy of `.env.sample` and save it as `.env`. You can do this in VS code by clicking on the file `.env.sample`, copying it via Ctrl+C, then pasting via Ctrl+V. This creates `.env copy.sample` file. Right click on the new file, click Rename, and enter `.env`.
 
 ![empty env file](images/env/empty.png)
 
-# Create a discord server
+# Discord
 
-You need a discord server for your bot to log into. I recommend creating a new one.
+You can't use the DontBeKoi bot; you will need to make a new one. You will also need a discord server to invite your bot to to try it out. 
+
+## Create a discord server
 
 Go to https://discord.com/channels/@me and click the plus icon on the left. A dialog will open. Click Create My Own. Click For me and my friends. Enter a name for the server. It can be anything you want. I named mine BoogerBot Spam. Click Create. Your new server will open now.
 
-![welcome message on a new discord server](images/discordServerNew.png)
+![welcome message on a new discord server](images/discord/serverWelcome.png)
 
 Every discord server has a unique ID. You need to get this server's ID and save it as an environment variable. But, by default, discord hides IDs since most people don't care. You need to tell discord to unhide it. Click on the gear icon near your username on the bottom left. This will open User Settings.
 
-![discord user settings button](images/discordUserSettings.png)
+![discord user settings button](images/discord/userSettingsButton.png)
 
 On the left, under App Settings, click Advanced. On the main page, make sure Developer Mode is turned on.
 
-![enabling developer mode on discord user settings](images/discordDeveloperMode.png)
+![enabling developer mode on discord user settings](images/discord/developerModeSetting.png)
 
 Exit the user settings by clicking the X on the top right.
 
 Now, you can get server IDs. Find your new server on the left hand side. Right click on it, and at the bottom click Copy ID.
 
-![copy ID button on a discord server](images/discordCopyId.png)
+![copy ID button on a discord server](images/discord/serverId.png)
 
 Go back to your `.env` file in VS Code. Paste the ID to `GUILD_ID`. Generally, you'll see discord servers referred to as "guilds".
 
-![setting GUILD_ID in env file](images/envGuildId.png)
+![setting GUILD_ID in env file](images/env/guildId.png)
 
-If you're wondering, yes, the ID in the above image is fake. You should keep all values you enter in this `.env` file secret.
+If you're wondering, yes, the ID in the above image is fake.
 
-# Create a discord bot
+## Create a discord bot
 
-Each discord bot has its own ID and token. Think of them as a username and password. When you sign in to something like discord or your email, you have your own username and password. Similar idea here. If I shared the official Dont Be Koi bot's username and password (ID and token) with you, that would like sharing my email's password with you. Bad news. So, you'll need to make your own bot with its own ID and token.
+Each discord bot has its own ID and token. Think of them as a username and password. When you sign in to something like discord or your email, you have your own username and password. Similar idea here. If I shared the official DontBeKoi bot's ID and token with you, that would like sharing my email's password with you. Bad news. So, you'll need to make your own bot with its own ID and token.
 
-Open the Discord Developer Portal. https://discord.com/developers/applications Click New Application top right. An application is like a container for the bot. A dialog will pop up asking for a name. Name it anything you want. For this guide, I named mine Booger Bot (thanks Whyte for the name).
+Open the Discord Developer Portal. https://discord.com/developers/applications Click New Application at the top right. An application is like a container for a bot. A dialog will pop up asking for a name. Name it anything you want. For this guide, I named mine Booger Bot (thanks Whyte for the name).
 
-![creating new discord application](images/boogerBot.png)
+![creating new discord application](images/discord/createNewApp.png)
 
 Click Create. The page will reload to show information about your new discord application. 
 
-Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file in VS Code and paste the application ID for `CLIENT_ID`. If you're wondering why the two names application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID. Same thing.
+Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file in VS Code and paste the application ID for `CLIENT_ID`. If you're wondering why the two names, application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID. Same thing.
 
-![setting CLIENT_ID in env file](images/envClientId.png)
+![setting CLIENT_ID in env file](images/env/clientId.png)
 
-Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`.
+Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure. Click Yes. The page will reload with your bot info. Here you'll see your Token. Click Copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`.
 
-![setting BOT_TOKEN in env file](images/envBot.png)
+![setting BOT_TOKEN in env file](images/env/botToken.png)
 
-# Invite your discord bot to your discord server
+And yes, all these values shown in the images are fake. You should keep your `.env` file a secret. You wouldn't share your email password with anyone, right? 
 
-Now it's time to invite your bot to your discord server. To do that, you need to generate an invite link.
+## Invite your discord bot to your discord server
+
+You have both a discord server and a bot, so it's time to invite your bot to your server. To do that, you need to generate an invite link.
 
 Back in the browser, on the left side click OAuth2. This will expand that list. Underneath OAuth2, click URL Generator.
 
 In the main area, under Scopes, check bot and application.commands.
 
-![discord app url generator](images/discordBotInvite.png)
+![discord app url generator](images/discord/urlGenerator.png)
 
 Scroll down and you'll see the generated URL. Click the Copy button. The URL will be something like `https://discord.com/api/oauth2/authorize?client_id=12345678901234&permissions=0&scope=bot%20applications.commands` Paste the URL into the browser.
 
 Discord will ask you which server to add the bot to. Select the discord server you made earlier.
 
-![discord requesting permission to invite a bot to a server](images/discordBotAllow.png)
+![discord requesting permission to invite a bot to a server](images/discord/addBotToServer.png)
 
-Click Authorize.
-
-Discord will show a captcha. Do that.
-
-Discord will now tell you that your bot is authorized. 
+Click Authorize. Discord will show a captcha. Do that. Discord will now tell you that your bot is authorized. 
 
 If you go to your discord server, you'll see your bot in the member list. It will be offline, as expected.
 
