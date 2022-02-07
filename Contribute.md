@@ -269,47 +269,49 @@ If this is your first time using the Console, you'll get a dialog welcoming you.
 
 Everywhere you'll see suggestions of paid for services, credit cards, trials, etc. Don't worry. What we are doing is free. You don't need a credit card. You don't need a free trial. This is permanently free.  
 
-![welcome dialog in Google console](images/googleConsoleWelcome.png)
+![welcome dialog in Google console](images/google/welcome.png)
 
 At the top of the page, click Select a project.
 
-![select project button in Google console](images/googleSelectProject.png)
+![select project button in Google console](images/google/selectProjectButton.png)
 
 This will open a dialog box with a list of projects. Make a new project by clicking Add Project on the top right. 
 
 Enter any name you want for the project. I named mine Booger Bot. If this is your first time in the console, leave the organization as the default. Click Create.
 
-![create new project screen in Google console](images/googleNewProject.png)
+![create new project screen in Google console](images/google/newProject.png)
 
-The page will reload. You'll have a notification dialog pop up on the top right. When the new project is ready, you can click Select project.
+The page will reload. You'll have a notification dialog pop up on the top right. When the new project is ready, click Select Project.
 
-![notification of a project in Google console](images/googleNotification.png)
+![notification of a project in Google console](images/google/notification.png)
 
-You should now see the project select at the top.
+You should now see the project selected at the top.
 
-![selected project in Google console](images/googleCreatedProject.png)
+![selected project in Google console](images/google/selectedProject.png)
 
 On the left hand side, hover over Api & Services, then click Credentials.
 
-![Credentials navigation button in Google console](images/googleCreds.png)
+![Credentials navigation button in Google console](images/google/credentialsButton.png)
 
 At the top, click +Create Credentials, then API key.
 
-![create credentials button in Google console](images/googleCreateCreds.png)
+![create credentials button in Google console](images/google/createCredentialsButton.png)
 
 A dialog will open with your new Google API key. Copy this value. Go back to your `.env` file. Paste this value to `GOOGLE_API_KEY`. Your `.env` file should now be completely filled out if you've been following this guide in order.
 
-![Google API key set in env file](images/envDone.png)
+![Google API key set in env file](images/env/complete.png)
 
-One last thing though, you need to enable Google Sheets API for the Google project. On the left side, click Enabled APIs & services. At the top, click + Enable APIs and Services.
+One last thing though, you need to enable Google Sheets API for the Google project. Back in the browser, on the left side, click Enabled APIs & services. At the top, click +Enable APIs and Services.
 
-![enable API and services button in Google console](images/googleEnableApi.png)
+![enable API and services button in Google console](images/google/enableApi.png)
 
-In the search box, type `Sheets` and enter. You should see a result for Google Sheets API.
+In the search box, enter `Sheets`. You should see a result for Google Sheets API.
 
-![search results found Sheets int he API library of Google console](images/googleSheetsApi.png)
+![search results found Sheets in the API library of Google console](images/google/sheetsSearchResult.png)
 
 Click on the Google Sheets API result. Click the Enable button.
+
+Finally the setup is done!
 
 # Deploy
 
