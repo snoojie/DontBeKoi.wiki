@@ -29,23 +29,23 @@ Pick whatever folder you want on your computer to save the code to. This should 
 
 Click Select Folder. VS Code will reload and show your folder and its files on the left. Of course, there are no files yet as this is just an empty folder. Eventually, all the code for the program will be here in this new folder.
 
-[[images/vsCodeLoadedFolder.png]]
+![Navigation panel in VS Code](images/vsCodeLoadedFolder.png)
 
 ## Open terminal in VS Code
 
 You will need a terminal to execute commands in. In VS Code, click Terminal in the top menu, then click New Terminal.
 
-[[images/vsCodeNewTerminal.png]]
+![New Terminal button in VS Code](images/vsCodeNewTerminal.png)
 
 There will now be a terminal at the bottom of VS Code. 
 
 Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I circled where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and Powershell. Most of the commands in this guide will work in any terminal type, but if yours is not working, make sure you are using bash.
 
-[[images/vsCodeOpenTerminal.png]]
+![Highlighting the type of terminal open in VS Code](images/vsCodeOpenTerminal.png)
 
 If you aren't using bash and want to switch, click on the down arrow then select the terminal you want to use. Click Git Bash.
 
-[[images/vsCodeChangeTerminal.png]]
+![Change terminal in VS Code](images/vsCodeChangeTerminal.png)
 
 # Get the code
 
@@ -71,7 +71,7 @@ That copy is called a fork.
 
 To fork, first login to your GitHub account https://github.com/login then go to this project's GitHub page https://github.com/snoojie/DontBeKoi and click Fork on the top right. 
 
-[[images/gitFork.png]]
+![Fork button on a git repo](images/gitFork.png)
 
 Congrats. You have forked the DontBeKoi git repository.
 
@@ -91,7 +91,7 @@ git clone https://github.com/<YOUR USERNAME>/DontBeKoi.git .
 
 In VS code, you should now see a bunch of folders and files on the left hand side. 
 
-[[images/gitClone.png]]
+![Cloning a git repo](images/gitClone.png)
 
 Congrats. You got the code onto your computer.
 
@@ -109,7 +109,7 @@ This will take a while. Enjoy a coffee. Or don't, coffee is gross. Get some ice 
 
 When it's done, you should see something like this:
 
-[[images/npmInstall.png]]
+![npm install](images/npmInstall.png)
 
 Curious how it knows what to get? This project is a node project. All node projects have a file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run. These libraries were downloaded to a new directory node_modules/.
 
@@ -119,13 +119,13 @@ This program involves configuration that will be different for everyone. For exa
 
 In VS Code, there will be a file `.env.sample`. Open it. 
 
-[[images/envSample]]
+![Sample env file](images/envSample)
 
 You need to provide values for each item there. The following sections in the guide will show you how to do that.
 
 First though, you need to make a new env file. This file is, as the name implies, only a sample. The program doesn't even read it. The program instead looks for `.env` file which you need to make. Create a copy of `.env.sample` and save it as `.env`. You can do this in VS code by clicking on the file `.env.sample`, copying it via Ctrl+C, then pasting via Ctrl+V. This creates `.env copy.sample`. Right click the new `.env copy.sample` file then click Rename. Enter `.env`.
 
-[[images/emptyEnv.png]]
+![empty env file](images/emptyEnv.png)
 
 # Create a discord server
 
@@ -133,25 +133,25 @@ You need a discord server for your bot to log into. I recommend creating a new o
 
 Go to https://discord.com/channels/@me and click the plus icon on the left. A dialog will open. Click Create My Own. Click For me and my friends. Enter a name for the server. It can be anything you want. I named mine BoogerBot Spam. Click Create. Your new server will open now.
 
-[[images/discordServerNew.png]]
+![welcome message on a new discord server](images/discordServerNew.png)
 
 Every discord server has a unique ID. You need to get this server's ID and save it as an environment variable. But, by default, discord hides IDs since most people don't care. You need to tell discord to unhide it. Click on the gear icon near your username on the bottom left. This will open User Settings.
 
-[[images/discordUserSettings.png]]
+![discord user settings button](images/discordUserSettings.png)
 
 On the left, under App Settings, click Advanced. On the main page, make sure Developer Mode is turned on.
 
-[[images/discordDeveloperMode.png]]
+![enabling developer mode on discord user settings](images/discordDeveloperMode.png)
 
 Exit the user settings by clicking the X on the top right.
 
 Now, you can get server IDs. Find your new server on the left hand side. Right click on it, and at the bottom click Copy ID.
 
-[[images/discordCopyId.png]]
+![copy ID button on a discord server](images/discordCopyId.png)
 
 Go back to your `.env` file in VS Code. Paste the ID to `GUILD_ID`. Generally, you'll see discord servers referred to as "guilds".
 
-[[images/envGuildId.png]]
+![setting GUILD_ID in env file](images/envGuildId.png)
 
 If you're wondering, yes, the ID in the above image is fake. You should keep all values you enter in this `.env` file secret.
 
@@ -161,17 +161,17 @@ Each discord bot has its own ID and token. Think of them as a username and passw
 
 Open the Discord Developer Portal. https://discord.com/developers/applications Click New Application top right. An application is like a container for the bot. A dialog will pop up asking for a name. Name it anything you want. For this guide, I named mine Booger Bot (thanks Whyte for the name).
 
-[[images/boogerBot.png]]
+![creating new discord application](images/boogerBot.png)
 
 Click Create. The page will reload to show information about your new discord application. 
 
 Somewhere on the page will be the Application ID. Copy that. That's the bot's username, if you will. Go back to your `.env` file in VS Code and paste the application ID for `CLIENT_ID`. If you're wondering why the two names application ID and client ID, welcome to the world of programmers who are indecisive with names. Sometimes you'll see application ID, and other times client ID. Same thing.
 
-[[images/envClientId.png]]
+![setting CLIENT_ID in env file](images/envClientId.png)
 
 Back to the browser, click Bot on the left. Click Add Bot on the right. Discord will ask if you're sure, say Yes. The page will reload with your bot info. Here you'll see your Token. Click copy. Go back to your `.env` file and enter this token to `BOT_TOKEN`.
 
-[[images/envBot.png]]
+![setting BOT_TOKEN in env file](images/envBot.png)
 
 # Invite your discord bot to your discord server
 
@@ -181,13 +181,13 @@ Back in the browser, on the left side click OAuth2. This will expand that list. 
 
 In the main area, under Scopes, check bot and application.commands.
 
-[[images/discordBotInvite.png]]
+![discord app url generator](images/discordBotInvite.png)
 
 Scroll down and you'll see the generated URL. Click the Copy button. The URL will be something like `https://discord.com/api/oauth2/authorize?client_id=12345678901234&permissions=0&scope=bot%20applications.commands` Paste the URL into the browser.
 
 Discord will ask you which server to add the bot to. Select the discord server you made earlier.
 
-[[images/discordBotAllow.png]]
+![discord requesting permission to invite a bot to a server](images/discordBotAllow.png)
 
 Click Authorize.
 
@@ -197,7 +197,7 @@ Discord will now tell you that your bot is authorized.
 
 If you go to your discord server, you'll see your bot in the member list. It will be offline, as expected.
 
-[[images/discordBotOffline.png]]
+![discord server showing the bot is offline in the member list](images/discordBotOffline.png)
 
 # Database
 
@@ -210,7 +210,7 @@ psql -U postgres
 
 It will ask you for your password. Enter whatever it is.
 
-[[images/psqlLogin.png]]
+![login to psql](images/psqlLogin.png)
 
 Create a database. You can name it whatever you want. I named mine `dontbekoi`. Type
 
@@ -230,7 +230,7 @@ Note you can see the list of databases you have so far with the following comman
 \l
 ```
 
-[[images/psqlCreateDatabase.png]]
+![creating database in psql](images/psqlCreateDatabase.png)
 
 While here, create a second database to be used for unit testing. You could technically use the same database, but running tests will clear all data so you'll lose data like your users. If you decide to make a second database (you should), you can name it whatever. I named mine dontbekoitest.
 
@@ -255,7 +255,7 @@ Change the port, database names, etc, if you used something different.
 
 Your `.env` file should look something like this now:
 
-[[images/envDatabase.png]]
+![env file with database URL set](images/envDatabase.png)
 
 # Create Google API key
 
@@ -267,45 +267,45 @@ If this is your first time using the Console, you'll get a dialog welcoming you.
 
 Everywhere you'll see suggestions of paid for services, credit cards, trials, etc. Don't worry. What we are doing is free. You don't need a credit card. You don't need a free trial. This is permanently free.  
 
-[[images/googleConsoleWelcome.png]]
+![welcome dialog in Google console](images/googleConsoleWelcome.png)
 
 At the top of the page, click Select a project.
 
-[[images/googleSelectProject.png]]
+![select project button in Google console](images/googleSelectProject.png)
 
 This will open a dialog box with a list of projects. Make a new project by clicking Add Project on the top right. 
 
 Enter any name you want for the project. I named mine Booger Bot. If this is your first time in the console, leave the organization as the default. Click Create.
 
-[[images/googleNewProject.png]]
+![create new project screen in Google console](images/googleNewProject.png)
 
 The page will reload. You'll have a notification dialog pop up on the top right. When the new project is ready, you can click Select project.
 
-[[images/googleNotification.png]]
+![notification of a project in Google console](images/googleNotification.png)
 
 You should now see the project select at the top.
 
-[[images/googleCreatedProject.png]]
+![selected project in Google console](images/googleCreatedProject.png)
 
 On the left hand side, hover over Api & Services, then click Credentials.
 
-[[images/googleCreds.png]]
+![Credentials navigation button in Google console](images/googleCreds.png)
 
 At the top, click +Create Credentials, then API key.
 
-[[images/googleCreateCreds.png]]
+![create credentials button in Google console](images/googleCreateCreds.png)
 
 A dialog will open with your new Google API key. Copy this value. Go back to your `.env` file. Paste this value to `GOOGLE_API_KEY`. Your `.env` file should now be completely filled out if you've been following this guide in order.
 
-[[images/envDone.png]]
+![Google API key set in env file](images/envDone.png)
 
 One last thing though, you need to enable Google Sheets API for the Google project. On the left side, click Enabled APIs & services. At the top, click + Enable APIs and Services.
 
-[[images/googleEnableApi.png]]
+![enable API and services button in Google console](images/googleEnableApi.png)
 
 In the search box, type `Sheets` and enter. You should see a result for Google Sheets API.
 
-[[images/googleSheetsApi.png]]
+![search results found Sheets int he API library of Google console](images/googleSheetsApi.png)
 
 Click on the Google Sheets API result. Click the Enable button.
 
@@ -323,15 +323,15 @@ npm run prod
 
 This may take a while. Your terminal may look like this image below. Wait. Patience.
 
-[[images/npmRunProdWait.png]]
+![npm run prod taking a while to complete](images/npmRunProdWait.png)
 
 Finally you should see messages about the program running. When you see the message `Bot is ready!`, it's running!
 
-[[images/npmRunProdSuccess.png]]
+![npm run prod finished starting the bot](images/npmRunProdSuccess.png)
 
 If you make any changes to your code, you will need to stop the program and restart it. In VS Code terminal, you can stop the program with Ctrl+C. You will now be able to enter commands in terminal again.
 
-[[images/npmRunProdStop.png]]
+![stopping npm run prod in terminal](images/npmRunProdStop.png)
 
 Now you can start the program again, with the same `npm run prod` command as before. The program will now have your changes.
 
@@ -345,11 +345,11 @@ npm run dev
 
 Like the prod version, this will take a while. Just like before, once you see the `Bot is ready!` message, it's ready.
 
-[[images/npmRunDev.png]]
+![npm run dev](images/npmRunDev.png)
 
 When you make a change to a file and save it, you'll see the program auto detecting that change and restarting. No need to stop the program yourself. 
 
-[[images/npmRunDevRestart.png]]
+![npm run dev restarting](images/npmRunDevRestart.png)
 
 Note, this will only detect changes to file, not new files. If you add a new file, you will need to manually stop the program and start it.
 
@@ -359,7 +359,7 @@ The program is running, so your bot should be online.
 
 Go to your discord server. Type the slash key `/`. You should see the commands you're familar with, like /who. Congrats! Your bot is running!
 
-[[images/botCommands.png]]
+![list of bot commands in discord server](images/botCommands.png)
 
 # Stop the bot
 
@@ -383,7 +383,7 @@ then the bot will respond with `Hello Bob!`
 
 All code is in the src/ directory. All commands are in the src/commands/ directory. Each file there represents one command. In the image below, you can see there are two commands: `who` and `google`.
 
-[[images/src.png]]
+![src and src/commands directory](images/src.png)
 
 These files have extension `.ts` because they are TypeScript files. The entire project is written in TypeScript. You may have heard of JavaScript before; TypeScript is basically JavaScript on steroids. Sorta. Kinda. Sure.
 
@@ -411,7 +411,7 @@ const HelloCommand: Command = {
 export default HelloCommand;
 ```
 
-[[images/helloWorldCode.png]]
+![HelloCommand code](images/helloWorldCode.png)
 
 ### Deploy
 
@@ -421,15 +421,15 @@ I will go over what is happening here soon. But first, run the program. I recomm
 npm run dev
 ```
 
-[[images/helloWorldRunning.png]]
+![Terminal output of running the program with HelloCommand](images/helloWorldRunning.png)
 
 Wait until you see the message `The bot is ready!`, then go to your discord server. Enter `/hello` and see what happens.
 
-[[images/helloWorldResponse.png]]
+![bot response in discord server to /hello](images/helloWorldResponse.png)
 
 Go back to your terminal. You'll notice new messages. Anytime a user interacts with your bot, you'll see who it was, what command they used, and how long it took.
 
-[[images/helloWorldTerminalResponse.png]]
+![bot response to /hello in terminal](images/helloWorldTerminalResponse.png)
 
 ### Code Explanation
 
@@ -443,14 +443,14 @@ At minimum, that's the requirement for all commands. A command must be of type, 
 
 The name property is what you type into discord after the slash. Notice you set name to `"hello"`, and that in discord you typed `/hello`. Try changing the name to something else and see what happens.
 
-[[images/helloWorldBooger.png]]
-[[images/helloWorldBoogerResponse.png]]
+![HelloCommand code with name set to booger](images/helloWorldBooger.png)
+![bot responding to /booger in discord](images/helloWorldBoogerResponse.png)
 
 #### description property
 
 The description property describes what this command does. When someone on discord looks at the command list, they'll see this description. Try it out. In discord, type `/hello` but don't hit enter. You'll see the description.
 
-[[images/helloWorldDescription.png]]
+![/hello description in discord](images/helloWorldDescription.png)
 
 #### execute property
 
@@ -506,7 +506,7 @@ In the file itself, you will see a red squiggly line below the word HelloCommand
 
 In the bottom panel where you have the terminal, there's another tab called Problems. It will now have a number 1 next to it, meaning there's one problem. If you click that tab, you'll see a description of the error.
 
-[[images/helloWorldError.png]]
+![error in VS Code](images/helloWorldError.png)
 
 Recall that a Command must have the name property? That is why you now see an error saying Command requires the name property, but your object is missing it. 
 
@@ -570,7 +570,7 @@ But, the project is set up so you can't do that. Sorry. Not really. Try it, save
 
 Anyway, let's address this yellow squiggly warning thing by actually using the interaction object. Replace the line `return "Hello World!";` with `return "Hello " + interaction.`.
 
-[[images/vsCodeIntellisense.png]]
+![VS Code intellisense](images/vsCodeIntellisense.png)
 
  Notice the dropdown that comes up after you type the period. This is a list of all the goodies on the interaction object. Type `user` and you'll see it start to autocomplete. Type another period, and you'll see all the properties on the user object. We want the user's name, so use "username". Your line should look like this:
 
@@ -601,7 +601,7 @@ export default HelloCommand;
 
 Save the file. Wait until the bot is ready. Go to discord and enter `/hello` and watch the bot say hello to you.
 
-[[images/helloUser.png]]
+![bot saying Hello boogerBotter in discord](images/helloUser.png)
 
 ## Command options
 
@@ -613,7 +613,7 @@ Let's change our Hello command again. Instead of saying Hello to whoever typed `
 
 Can you figure out how to change the command so if Bob enters `/hello`, the bot will respond with "Bob says hello!"?
 
-[[images/helloUserExericse.png]]
+![bot saying "Booger says hello!" in discord](images/helloUserExericse.png)
 
 <details>
     <summary>Solution</summary>
@@ -654,7 +654,7 @@ Each option has two properties: name and description. This is similar to the com
 
 Save the file. When the bot is ready, go to discord and type "/hello". You'll see the "to" option is now available. Now type "/hello to", and you'll see the description for the to option.
 
-[[images/helloOption.png]]
+![/hello to option in discord](images/helloOption.png)
 
 Of course, the bot doesn't do anything with whatever you provide to the "to" option. Let's fix that. 
 
@@ -700,7 +700,7 @@ export default HelloCommand;
 
 Save the file. Wait for the bot to be ready. Go to discord. Try out the hello command.
 
-[[images/helloLucy.png]]
+![bot saying hello to Lucy in discord](images/helloLucy.png)
 
 # Unit testing
 
