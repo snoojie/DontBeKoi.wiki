@@ -131,7 +131,7 @@ First though, you need to make a new env file. This file is, as the name implies
 
 # Discord
 
-You can't use the DontBeKoi bot; you will need to make a new one. You will also need a discord server to invite your bot to to try it out. 
+You can't use the DontBeKoi bot to develop with. Otherwise everyone who uses it would see your changes right away, even if it's broken. You will need to make a new bot. You will also need a discord server to invite your bot to. 
 
 ## Create a discord server
 
@@ -212,7 +212,7 @@ psql -U postgres
 
 It will ask you for your password. Enter whatever it is.
 
-![login to psql](images/psqlLogin.png)
+![login to psql](images/psql/login.png)
 
 Create a database. You can name it whatever you want. I named mine `dontbekoi`. Type
 
@@ -232,15 +232,15 @@ Note you can see the list of databases you have so far with the following comman
 \l
 ```
 
-![creating database in psql](images/psqlCreateDatabase.png)
+![creating database in psql](images/psql/createDatabase.png)
 
 While here, create a second database to be used for unit testing. You could technically use the same database, but running tests will clear all data so you'll lose data like your users. If you decide to make a second database (you should), you can name it whatever. I named mine dontbekoitest.
 
 ```bash
-create database dontbekoi;
+create database dontbekoitest;
 ```
 
-We're done using psql. Type the following command to exit.
+You're done using psql. Type the following command to exit.
 
 ```bash
 \q
@@ -257,7 +257,7 @@ Change the port, database names, etc, if you used something different.
 
 Your `.env` file should look something like this now:
 
-![env file with database URL set](images/envDatabase.png)
+![env file with database URL set](images/env/database.png)
 
 # Create Google API key
 
