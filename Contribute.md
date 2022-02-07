@@ -203,7 +203,7 @@ Click Authorize. Discord will show a captcha. Do that. Discord will now tell you
 
 If you go to your discord server, you'll see your bot in the member list. It will be offline, as expected.
 
-![discord server showing the bot is offline in the member list](images/discordBotOffline.png)
+![discord server showing the bot is offline in the member list](images/bot/offline.png)
 
 ## Database
 
@@ -363,7 +363,7 @@ Handy thing about `npm run dev`: it knows when you make changes to the program. 
 
 Unfortunately, if you create a new file, the program won't restart. It only "watches" existing files for changes. We'll see this more later in the [Program new command](#Program-new-command) section.
 
-# Program new command
+# Create a new command
 
 Finally, time for programming!
 
@@ -377,9 +377,9 @@ Or not. Let's go over some background first.
 
 ### Goal
 
-This guide will walk you through how to make a new "Hello World" command. "Hello World" is common among starter projects, as the goal is to print "Hello World!" Can't get much easier.
+This guide will walk you through how to make a new "Hello World" command. "Hello World" is common among starter projects, as the goal is to print "Hello World!" Can't get much easier than that.
 
-So, to start with, you will make a `/hello` command. Whenever someone enters that command in discord, your bot will reply with "Hello World!"
+You will make a `/hello` command. Whenever someone enters `/hello` in discord, your bot will reply with "Hello World!"
 
 ### Project structure.
 
@@ -387,7 +387,7 @@ The code is in the `src/` directory. All commands are in the `src/commands/` dir
 
 ![src and src/commands directory](images/vsCode/src.png)
 
-The project is written in TypeScript, hence why the files have the extension `.ts`. If you're unfamilar with TypeScript, but know of JavaScript, think of TypeScript as JavaScript on steroids. Sorta. Kinda. Not really. Sure.
+The project is written in TypeScript, hence why the files have the extension `.ts`. If you're unfamilar with TypeScript but know of JavaScript, think of TypeScript as JavaScript on steroids. Sorta. Kinda. Not really. Sure.
 
 ## Hello World
 
@@ -413,11 +413,9 @@ const HelloCommand: Command = {
 export default HelloCommand;
 ```
 
-![Hello World command code](images/code.png)
-
 ### Run the program
 
-I will go over what is happening here soon. But first, run the program. You can do so with the following command in terminal:
+I will go over what is happening here soon. But first, run the program. You can do so by entering the following in the terminal:
 
 ```bash
 npm run dev
@@ -427,7 +425,7 @@ Wait until you see the message `The bot is ready!`, then go to your discord serv
 
 ![bot responds to /hello in discord server with hello world](images/helloWorld/responseInDiscord.png)
 
-Go back to your terminal. You'll notice new messages. Anytime a user interacts with your bot, you'll see who it was, what command they used, and how long it took.
+Go back to your terminal. You'll notice new messages, or "logs". Anytime a user interacts with your bot, you'll see who it was, what command they used, and how long it took.
 
 ![log of command in terminal](images/helloWorld/log.png)
 
@@ -487,9 +485,9 @@ Note the last line,
 export default HelloCommand;
 ```
 
-After you created the object HelloCommand, you then exported it. When the program starts, it scans the `src/commands/` directory. For every file it finds, it imports whatever command was exported. It does some checks to make sure the command is valid, will deploy that command to discord so people can type slash whatever, and will listen for that command in discord and call the `execute` function on your command. You don't need to do any of this hookup.
+After you created the object HelloCommand, you then exported it. When the program starts, it scans the `src/commands/` directory. It imports any commands that were exported, like your HelloCommand. It then deploys the commands to discord so people can type slash whatever. It also listens for when someone enters a slash command, and then calls `execute` on the command. You don't need to do any of this hookup. It's automatic.
 
-This automation comes at a price. There is a lot more you can do with commands that the DontBeKoi project doesn't support. If you want something else, add support for it. I've been adding features as commands need them.
+This automation comes at a price. There is a lot more you can do with commands that the DontBeKoi project doesn't support. If you want something else, add support for it or let me know. I've been adding features as commands need them.
 
 ## Handling errors
 
@@ -555,13 +553,15 @@ const HelloCommand: Command = {
 export default HelloCommand;
 ```
 
-Note that there already is a `/who` command, which is defined by the `who.ts` file. VSCode sees no problem with having two commands of the same name though, so it thinks what you are doing is fine. But no, no it is not. You cannot have multiple commands of the same name. That wouldn't make sense. 
+Note that there already is a `/who` command, which is defined by the `who.ts` file. VS Code sees no problem with having two commands of the same name, so it thinks what you are doing is fine. But no, no it is not. You cannot have multiple commands of the same name. That wouldn't make sense. 
 
 Now save the file. Watch the terminal.
 
-Notice that first red line? It tells you exactly why there is an issue. `Error: Cannot initialize commands with duplicate names. who`
+Notice that first red line? It tells you exactly why there is an issue. 
 
-Hopefully, any error you come across has a descriptive message like that. Unfortunately, some of them won't. If you come across those, let me know.
+`Error: Cannot initialize commands with duplicate names. who`
+
+Hopefully, any error you come across has a descriptive message like that. Unfortunately, some of them won't. If you come across those, let me know. Or, you can fix it yourself.
 
 If you're curious, the greyer red lines are the "stacktrace" of an error. It tells you which program file and what line number found the error.
 
@@ -569,7 +569,7 @@ Fix the name of your HelloCommand. Save the file. It will work again.
 
 ## Command interaction
 
-When someone on discord enters `/hello`, they create an "interaction" with your bot. This interaction has tons of information, such as who initiated that interaction. Let's update the HelloCommand to say Hello and that user's name. So, if user Bob enters `/hello`, have the bot respond with "Hello Bob!"
+When someone on discord enters `/hello`, they create an "interaction" with your bot. This interaction has tons of information, such as who initiated that interaction. Update HelloCommand to say "Hello" and that user's name. So, if user Cameron enters `/hello`, have the bot respond with "Hello Cameron!"
 
 Remember the execute function? Although we previously showed that function didn't take any parameters, it actually does. It accepts the interaction that triggered it. Add it in.
 
@@ -582,6 +582,8 @@ You should see a red squiggly under CommandInteraction. Basically, CommandIntera
 ```Typescript
 import { CommandInteraction } from "discord.js";
 ```
+
+This says CommandInteraction is in fact a thing, and can be found from the library "discord.js". ([Remember the libraries you installed earlier?](#install-dependencies))
 
 Red squiggly is gone. But, there's a yellow squiggly under interaction now. A yellow squiggly is kind of like an error, but not really. It's a warning. Hover over it and it will tell you that the interaction object is never used. Technically that's not an error. You could run the program with that yellow squiggly no problem.
 
@@ -616,7 +618,7 @@ export default HelloCommand;
 
 Save the file. Wait until the bot is ready. Go to discord and enter `/hello` and watch the bot say hello to you.
 
-![bot saying Hello boogerBotter in discord](images/helloWorld/respondingHelloUser.png)
+![bot saying Hello boogerBotter in discord](images/helloWorld/helloBooger.png)
 
 ## Command options
 
@@ -634,7 +636,7 @@ Add the following line after the description property.
 options: [ { name: "to", description: "Who to say hello to. "} ],
 ```
 
-The options property is a list of options. For the HelloCommand, we only need one option, so our list has only one element. 
+The options property is a list of options. In this case, we only need one command, so our list has only one element. 
 
 Each option has two properties: name and description. This is similar to a Command's properties. The name is what the user types in discord. The description is visible to the user as they type in that option. 
 
@@ -663,7 +665,7 @@ export default HelloCommand;
 
 Save the file. When the bot is ready, go to discord and type "/hello". You'll see the "to" option is now available. Now type "/hello to", and you'll see the description for the to option.
 
-![/hello to option in discord](images/helloOption.png)
+![/hello to option in discord](images/helloWorld/optionInDiscord.png)
 
 Of course, the bot doesn't do anything with whatever you provide to the "to" option. Let's fix that. 
 
@@ -679,7 +681,7 @@ execute: async function (interaction: CommandInteraction): Promise<string>
 
 In this code snippet, `interaction.options.getString("to")` returns whatever the user typed.
 
-Notice though that the line has ` || ""`. Try removing it and see what happens. You'll get the error `Type 'string | null' is not assignable to type 'string'.` We declared our TO object as a string, however the getString method returns a string or null. After all, if you do `interaction.options.getString("gibberish! I am not a real option")`, it'll return null as that's not a real option.
+Notice that the line has ` || ""`. Try removing it and see what happens. You'll get the error `Type 'string | null' is not assignable to type 'string'.` We declared our TO object as a string, however the getString method returns a string or null. After all, if you do `interaction.options.getString("gibberish! I am not a real option!")`, it'll return null as that's not a real option.
 
 There are several ways around this issue. Doing ` || ""` tells the code that if getString does not return a valid string, then set TO to an empty string. 
 
@@ -709,7 +711,7 @@ export default HelloCommand;
 
 Save the file. Wait for the bot to be ready. Go to discord. Try out the hello command.
 
-![bot saying hello to Lucy in discord](images/helloLucy.png)
+![bot saying hello to Lucy in discord](images/helloWorld/helloLucy.png)
 
 # Unit testing
 
