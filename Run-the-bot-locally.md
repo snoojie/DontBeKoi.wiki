@@ -361,6 +361,351 @@ Go to your discord server. Type the slash key `/`. You should see the commands y
 
 [[images/botCommands.png]]
 
-# Create Hello World command
+# Stop the bot
+
+Your bot will keep running forever. To stop it, in the terminal type Ctrl+C. Alternatively, you can close the terminal.
+
+# Create Hello command
+
+Finally, time for programming!
+
+Or not. Let's go over some background first.
+
+In this guide, we will make a Hello command. If someone on discord types
+
+```
+/hello to:Bob
+```
+
+then the bot will respond with `Hello Bob!`
+
+## Project structure.
+
+All code is in the src/ directory. All commands are in the src/commands/ directory. Each file there represents one command. In the image below, you can see there are two commands: `who` and `google`.
+
+[[images/src.png]]
+
+These files have extension `.ts` because they are TypeScript files. The entire project is written in TypeScript. You may have heard of JavaScript before; TypeScript is basically JavaScript on steroids. Sorta. Kinda. Sure.
+
+## Hello World command
+
+Create a new file for the command. Right click the src/commands/ directory, and click New File. Name it `hello.ts`. 
+
+Copy and paste the following text into your new `hello.ts` file.
+
+```Typescript
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    name: "hello",
+
+    description: "Say hello.",
+    
+    execute: async function (): Promise<string> 
+    {
+        return "Hello world!";
+    }
+};
+
+export default HelloCommand;
+```
+
+[[images/helloWorldCode.png]]
+
+### Deploy
+
+I will go over what is happening here soon. But first, run the program. I recommend using the [[developer deployment method|#Dev-Deployment]] because I'm lazy. By using this command, any changes you make to any file will automatically be deployed to discord without needing to restart the program. So, enter the following command in terminal.
+
+```bash
+npm run dev
+```
+
+[[images/helloWorldRunning.png]]
+
+Wait until you see the message `The bot is ready!`, then go to your discord server. Enter `/hello` and see what happens.
+
+[[images/helloWorldResponse.png]]
+
+Go back to your terminal. You'll notice new messages. Anytime a user interacts with your bot, you'll see who it was, what command they used, and how long it took.
+
+[[images/helloWorldTerminalResponse.png]]
+
+### Code Explanation
+
+So what is actually happening in this code?
+
+You created an object named HelloCommand. You said this object is of type Command and has three properties: name, description, and execute.
+
+At minimum, that's the requirement for all commands. A command must be of type, well, Command, I know that is shocking. Each command will have the three properties, name, description, and execute. It can have more properties, but those three are required.
+
+#### name property
+
+The name property is what you type into discord after the slash. Notice you set name to `"hello"`, and that in discord you typed `/hello`. Try changing the name to something else and see what happens.
+
+[[images/helloWorldBooger.png]]
+[[images/helloWorldBoogerResponse.png]]
+
+#### description property
+
+The description property describes what this command does. When someone on discord looks at the command list, they'll see this description. Try it out. In discord, type `/hello` but don't hit enter. You'll see the description.
+
+[[images/helloWorldDescription.png]]
+
+#### execute property
+
+The execute property is where the real magic happens. This is where you program whatever you want your command to do. Whenever a user types `/hello`, that "executes" the hello command.
+
+Ultimately, this method needs to return some text to display back in discord. Notice that right now, it returns `"Hello world!"`. If you go to discord, you'll see the bot indeeds does respond with "Hello world!" Try changing the message it returns and see what happens.
+
+#### export
+
+Did you notice that you didn't have to do anything to tell the program that you added a new command /hello? The program just automatically knew. 
+
+Note the last line,
+
+```Typescript
+export default HelloCommand;
+```
+
+After you created the object HelloCommand, you then exported it. Whenever the program starts, it scans the src/commands/ directory. For every file it finds, it imports whatever command was exported. It does some checks to make sure the command is valid, will deploy that command to discord for you, and will listen for that command in discord. You don't need to do that hookup.
+
+This automation comes at a price. There is a lot more you can do with commands that the DontBeKoi project doesn't support. If you want something else, let me know. I've been adding features as commands need them.
+
+## Handling errors
+
+At some point, you'll change a file and you'll see angry messages in your terminal because the program failed to start.  You may have already seen some errors. Let's show some errors in action.
+
+### Example 1 of an error
+
+Remove the name property from your HelloCommand but don't save the file yet.
+
+```Typescript
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    description: "Say hello.",
+    
+    execute: async function (): Promise<string> 
+    {
+        return "Hello world!";
+    }
+};
+
+export default HelloCommand;
+```
+
+Already, VS Code will tell you there's an error. 
+
+On the left panel with your files, you'll see `hello.ts` is highlighted red. This red highlight signals something is wrong. 
+
+By the scrollbar all the way to the right, you'll see a red rectangle. That rectangle is showing you where in the file there is an error.
+
+In the file itself, you will see a red squiggly line below the word HelloCommand. This means something is wrong with this object. Hover over the word HelloCommand and you'll see a description of the error. 
+
+In the bottom panel where you have the terminal, there's another tab called Problems. It will now have a number 1 next to it, meaning there's one problem. If you click that tab, you'll see a description of the error.
+
+[[images/helloWorldError.png]]
+
+Recall that a Command must have the name property? That is why you now see an error saying Command requires the name property, but your object is missing it. 
+
+For fun, go back to your terminal tab. Save the file and watch your terminal explode. Gross right? Listen to VS Code when it tells you there is a problem. Fix it. Put the name property back in.
+
+### Example 2 of an error
+
+VS Code won't be able to tell you of every error. Let's generate one of those.
+
+Set the value of the name property to "who", but don't save the file yet.
+
+```Typescript
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    name: "who",
+
+    description: "Say hello.",
+    
+    execute: async function (): Promise<string> 
+    {
+        return "Hello world!";
+    }
+};
+
+export default HelloCommand;
+```
+
+Note that there already is a /who command. That command is defined by the who.ts file. VSCode sees no problem with having two commands of the same name, so it thinks what you are doing is fine. But no, no it is not. You cannot have multiple commands of the same name. That wouldn't make sense. 
+
+Now save the file. Watch the terminal.
+
+Notice that first red line? It tells you exactly why there is an issue. `Error: Cannot initialize commands with duplicate names. who`
+
+Hopefully, any error you come across has a descriptive message like that. Unfortunately, some of them won't. If you come across those, let me know.
+
+If you're curious, the darker red lines are the "stacktrace" of an error. It tells you which program file and what line number found the error.
+
+Fix the name of your HelloCommand. Save the file. It will work again.
+
+## Command interaction
+
+When a discord user enters `/hello`, they create an "interaction" with your bot. This interaction has tons of information, such as who initiated that interaction. Let's update the HelloCommand to say Hello and that user's name. So, if user Bob enters `/hello`, have the bot respond with "Hello Bob!"
+
+Remember the execute function? Although we previously showed that function didn't take any parameters, it actually does. It accepts the interaction that triggered it. Add it in.
+
+```Typescript
+execute: async function (interaction: CommandInteraction): Promise<string> 
+```
+
+You should see a red squiggly under CommandInteraction. Basically, CommandInteraction is an unknown thing. We need to tell this file what CommandInteraction is. At the top of the file, add the following line:
+
+```Typescript
+import { CommandInteraction } from "discord.js";
+```
+
+Red squiggly is gone. But, there's a yellow squiggly under interaction. A yellow squiggly is kind of like an error, but not really. It's a warning. Hover over it and it will tell you that the interaction object is never used. Technically that's not an error. You could run the program with that yellow squiggly no problem.
+
+But, the project is set up so you can't do that. Sorry. Not really. Try it, save the file and watch the errors in the terminal. Don't like it? Want to run the program anyway? Figure out how then. Don't know how? Too bad.
+
+Anyway, let's address this yellow squiggly warning thing by actually using the interaction object. Replace the line `return "Hello World!";` with `return "Hello " + interaction.`.
+
+[[images/vsCodeIntellisense.png]]
+
+ Notice the dropdown that comes up after you type the period. This is a list of all the goodies on the interaction object. Type `user` and you'll see it start to autocomplete. Type another period, and you'll see all the properties on the user object. We want the user's name, so use "username". Your line should look like this:
+
+```Typescript
+return "Hello " + interaction.user.username;
+```
+
+Your complete file should now look like this:
+
+```Typescript
+import { CommandInteraction } from "discord.js";
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    name: "hello",
+
+    description: "Say hello.",
+    
+    execute: async function (interaction: CommandInteraction): Promise<string> 
+    {
+        return "Hello " + interaction.user.username;
+    }
+};
+
+export default HelloCommand;
+```
+
+Save the file. Wait until the bot is ready. Go to discord and enter `/hello` and watch the bot say hello to you.
+
+[[images/helloUser.png]]
+
+## Command options
+
+Sometimes you need to allow a discord user to provide some sort of parameter to the bot. This is called an "option". 
+
+Let's change our Hello command again. Instead of saying Hello to whoever typed `/hello`, have it say hello to someone else. For example, if Bob enters `/hello to:Jen`, the Bob will respond, "Jen, Bob says hello!".
+
+### Exercise
+
+Can you figure out how to change the command so if Bob enters `/hello`, the bot will respond with "Bob says hello!"?
+
+[[images/helloUserExericse.png]]
+
+<details>
+    <summary>Solution</summary>
+
+    ```Typescript
+    import { CommandInteraction } from "discord.js";
+    import { Command } from "../command";
+
+    const HelloCommand: Command = {
+
+        name: "hello",
+
+        description: "Say hello.",
+        
+        execute: async function (interaction: CommandInteraction): Promise<string> 
+        {
+            return interaction.user.username + " says hello!";
+        }
+    };
+
+    export default HelloCommand;
+    ```
+</details>
+
+### Option property
+
+So far, your command only has three properties: name, description, and execute. Those three are required. But, there are additional properties available. One of them is the options property.
+
+Add the following line after the description property:
+
+```Typescript
+options: [ { name: "to", description: "Who to say hello to. "} ],
+```
+
+The options property is a list of options. For the Hello command, we only need one option, so our list has only one option. 
+
+Each option has two properties: name and description. This is similar to the command properties. The name is what the user types in discord. The description is visible to the user as they type in that option. 
+
+Save the file. When the bot is ready, go to discord and type "/hello". You'll see the "to" option is now available. Now type "/hello to", and you'll see the description for the to option.
+
+[[images/helloOption.png]]
+
+Of course, the bot doesn't do anything with whatever you provide to the "to" option. Let's fix that. 
+
+You can get the text the user provided to the "to" option from the interaction object. Replace your execute function with the following.
+
+```Typescript
+execute: async function (interaction: CommandInteraction): Promise<string> 
+{
+    const TO: string = interaction.options.getString("to") || "";
+    return TO + ", " +  interaction.user.username + " says hello!";
+}
+```
+
+In this code snippet, `interaction.options.getString("to")` returns whatever the user typed.
+
+Notice though that the line has ` || ""`. Try removing it and see what happens. You'll get the error `Type 'string | null' is not assignable to type 'string'.` We declared our TO object as a string, however the getString method returns a string or null. After all, if you do `interaction.options.getString("gibberish! I am not a real option")`, it'll return null as that's not a real option.
+
+There are several ways around this issue. Doing ` || ""` tells the code that if getString() does not return a valid string, then set TO to an empty string. 
+
+The Hello Command should now look like this:
+
+```Typescript
+import { CommandInteraction } from "discord.js";
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    name: "hello",
+
+    description: "Say hello.",
+
+    options: [ { name: "to", description: "Who to say hello to. "} ],
+    
+    execute: async function (interaction: CommandInteraction): Promise<string> 
+    {
+        const TO: string = interaction.options.getString("to") || "";
+        return TO + ", " +  interaction.user.username + " says hello!";
+    }
+};
+
+export default HelloCommand;
+```
+
+Save the file. Wait for the bot to be ready. Go to discord. Try out the hello command.
+
+[[images/helloLucy.png]]
+
+# Unit testing
+
+TODO. Will write this at a later date...
 
 # Add your changes to the official bot
+
+TODO. Will write this at a later date.
