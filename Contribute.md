@@ -406,14 +406,14 @@ const HelloCommand: Command = {
     
     execute: async function (): Promise<string> 
     {
-        return "Hello world!";
+        return "Hello World!";
     }
 };
 
 export default HelloCommand;
 ```
 
-![HelloCommand code](images/code.png)
+![Hello World command code](images/code.png)
 
 ### Run the program
 
@@ -429,38 +429,57 @@ Wait until you see the message `The bot is ready!`, then go to your discord serv
 
 Go back to your terminal. You'll notice new messages. Anytime a user interacts with your bot, you'll see who it was, what command they used, and how long it took.
 
-![bot response to /hello in terminal](images/helloWorldTerminalResponse.png)
+![log of command in terminal](images/helloWorld/log.png)
 
 ### Code Explanation
 
 So what is actually happening in this code?
 
-You created an object named HelloCommand. You said this object is of type Command and has three properties: name, description, and execute.
+You created an object named HelloCommand. You claimed this object is of type Command and has three properties: name, description, and execute.
 
-At minimum, that's the requirement for all commands. A command must be of type, well, Command, I know that is shocking. Each command will have the three properties, name, description, and execute. It can have more properties, but those three are required.
+At minimum, that's the requirement for all commands. A command must be of type, well, Command. Shocking. Each Command will have the three properties name, description, and execute. It can have more properties, but those three are required.
 
 #### name property
 
 The name property is what you type into discord after the slash. Notice you set name to `"hello"`, and that in discord you typed `/hello`. Try changing the name to something else and see what happens.
 
-![HelloCommand code with name set to booger](images/helloWorldBooger.png)
-![bot responding to /booger in discord](images/helloWorldBoogerResponse.png)
+```Typescript
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    name: "cat",
+
+    description: "Say hello.",
+    
+    execute: async function (): Promise<string> 
+    {
+        return "Hello World!";
+    }
+};
+
+export default HelloCommand;
+```
+
+Typing `/hello` in the discord server doesn't work anymore, but `/cat` does!
+
+![bot responding to /cat in discord](images/helloWorld/botRespondingToCat.png)
 
 #### description property
 
 The description property describes what this command does. When someone on discord looks at the command list, they'll see this description. Try it out. In discord, type `/hello` but don't hit enter. You'll see the description.
 
-![/hello description in discord](images/helloWorldDescription.png)
+![/hello description in discord](images/helloWorld/description.png)
 
 #### execute property
 
-The execute property is where the real magic happens. This is where you program whatever you want your command to do. Whenever a user types `/hello`, that "executes" the hello command.
+The execute property is where the real magic happens. This is where you program whatever you want your command to do. Whenever a user types `/hello`, the command gets "executed".
 
-Ultimately, this method needs to return some text to display back in discord. Notice that right now, it returns `"Hello world!"`. If you go to discord, you'll see the bot indeeds does respond with "Hello world!" Try changing the message it returns and see what happens.
+Ultimately, this method needs to return some text to display back in discord. Notice that right now, it returns `"Hello World!"`. If you go to discord, you'll see the bot indeeds does respond with "Hello World!" Try changing the message it returns and see what happens.
 
 #### export
 
-Did you notice that you didn't have to do anything to tell the program that you added a new command /hello? The program just automatically knew. 
+Did you notice that you didn't have to do anything to tell the program that you added a new command? The program just automatically knew. 
 
 Note the last line,
 
@@ -468,13 +487,13 @@ Note the last line,
 export default HelloCommand;
 ```
 
-After you created the object HelloCommand, you then exported it. Whenever the program starts, it scans the src/commands/ directory. For every file it finds, it imports whatever command was exported. It does some checks to make sure the command is valid, will deploy that command to discord for you, and will listen for that command in discord. You don't need to do that hookup.
+After you created the object HelloCommand, you then exported it. When the program starts, it scans the `src/commands/` directory. For every file it finds, it imports whatever command was exported. It does some checks to make sure the command is valid, will deploy that command to discord so people can type slash whatever, and will listen for that command in discord and call the `execute` function on your command. You don't need to do any of this hookup.
 
-This automation comes at a price. There is a lot more you can do with commands that the DontBeKoi project doesn't support. If you want something else, let me know. I've been adding features as commands need them.
+This automation comes at a price. There is a lot more you can do with commands that the DontBeKoi project doesn't support. If you want something else, add support for it. I've been adding features as commands need them.
 
 ## Handling errors
 
-At some point, you'll change a file and you'll see angry messages in your terminal because the program failed to start.  You may have already seen some errors. Let's show some errors in action.
+Eventually, you'll see angry red messages in your terminal because the program failed to start. You may have already seen some errors. Let's show some errors in action.
 
 ### Example 1 of an error
 
