@@ -15,39 +15,39 @@ You will also need to have the following accounts:
 - [Discord](https://discord.com/register)
 - [Google](https://accounts.google.com/signup)
 
-If you're here and don't have a discord or google account, I'm amazed. Are you sure you want to be here?
+If you didn't already have a discord or google account, are you sure you're in the right place?
 
 # Setup Visual Studio Code
 
-Visual Studio Code, or just VS Code, is an IDE (integrated development environment). It's like MS Word or Notepad, but for programmers.
+Visual Studio Code, or just VS Code, is an IDE (integrated development environment). It's like MS Word, but for programmers.
 
-## Create a new project in VS Code
+## Create a new project
 
-Open VS code. Then click Open Folder...
+Open VS code. Click Open Folder...
 
-![VS Code main page with Open Folder button](images/vsCodeOpenFolder.png)
+![highlighted the Open Folder button in VS Code](images/vsCode/openFolderButton.png)
 
 Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing inside it. For the images in this project, I made a new folder called `dontBeKoiFork`, but you can name it whatever you want. 
 
 Click Select Folder. VS Code will reload and show your folder and its files on the left. Of course, there are no files yet as this is just an empty folder. Eventually, all the code for the program will be here in this new folder.
 
-![Navigation panel in VS Code](images/vsCodeLoadedFolder.png)
+![VS Code explorer](images/vsCode/explorer.png)
 
-## Open terminal in VS Code
+## Open terminal
 
 You will need a terminal to execute commands in. In VS Code, click Terminal in the top menu, then click New Terminal.
 
-![New Terminal button in VS Code](images/vsCodeNewTerminal.png)
+![New Terminal button in VS Code](images/vsCode/newTerminalButton.png)
 
 There will now be a terminal at the bottom of VS Code. 
 
-Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I circled where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and Powershell. Most of the commands in this guide will work in any terminal type, but if yours is not working, make sure you are using bash.
+Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I highlighted where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and "Powershell". Some of the commands shown in this guide may not work in cmd or Powershell. So if your commands are not working, make sure you're using bash.
 
-![Highlighting the type of terminal open in VS Code](images/vsCodeOpenTerminal.png)
+![Highlighting the type of terminal open in VS Code](images/vsCode/terminalType.png)
 
 If you aren't using bash and want to switch, click on the down arrow then select the terminal you want to use. Click Git Bash.
 
-![Change terminal in VS Code](images/vsCodeChangeTerminal.png)
+![Change terminal in VS Code](images/vsCode/changeTerminal.png)
 
 # Get the code
 
