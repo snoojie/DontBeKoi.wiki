@@ -41,17 +41,17 @@ You will need a terminal to execute commands in. In VS Code, click Terminal in t
 
 There will now be a terminal at the bottom of VS Code. 
 
-Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I highlighted where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and "Powershell". Some of the commands shown in this guide may not work in cmd or Powershell. So if your commands are not working, make sure you're using bash.
+Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I highlighted where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and "Powershell". Some of the commands shown in this guide may not work in cmd or Powershell. If your commands are not working, make sure you're using bash.
 
 ![Highlighting the type of terminal open in VS Code](images/vsCode/terminalType.png)
 
-If you aren't using bash and want to switch, click on the down arrow then select the terminal you want to use. Click Git Bash.
+If you aren't using bash and want to switch, click on the down arrow to select the terminal you want to use. Click Git Bash.
 
 ![Change terminal in VS Code](images/vsCode/changeTerminal.png)
 
 # Get the code
 
-You have an empty project in VS Code. Now you just need the code to add to it.
+You now have an empty project in VS Code. You just need the code to add to it.
 
 Fork this repo and clone it. No idea what I just said? I'll walk you through it.
 
@@ -67,13 +67,13 @@ Now let's say you want to work on those files together with someone else. One da
 
 ## Fork
 
-Imagine the madness if anyone and everyone could change the code in the DontBeKoi git repo. People would break it. So, only I can actually change it. You can make a copy though, change that to your heart's content, then submit the changes to me. If I like it, I'll save those changes to the project.
+Imagine the madness if anyone and everyone could change the code in the DontBeKoi git repo. People would break it. So, only I can actually change it. You can make a copy though, change that to your heart's content, then submit the changes to me. If I like it, I'll save those changes to the DontBeKoi repo.
 
 That copy is called a fork.
 
 To fork, first login to your GitHub account https://github.com/login then go to this project's GitHub page https://github.com/snoojie/DontBeKoi and click Fork on the top right. 
 
-![Fork button on a git repo](images/gitFork.png)
+![Fork button on a git repo in GitHub](images/github/forkButton.png)
 
 Congrats. You have forked the DontBeKoi git repository.
 
@@ -93,7 +93,7 @@ git clone https://github.com/<YOUR USERNAME>/DontBeKoi.git .
 
 In VS code, you should now see a bunch of folders and files on the left hand side. 
 
-![Cloning a git repo](images/gitClone.png)
+![Cloning a git repo](images/vsCode/gitClone.png)
 
 Congrats. You got the code onto your computer.
 
