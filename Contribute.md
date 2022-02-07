@@ -17,11 +17,15 @@ You will also need to have the following accounts:
 
 If you didn't already have a discord or google account, are you sure you're in the right place?
 
-# Setup Visual Studio Code
+# Setup
+
+There's a ton of setup to do to get the program running. Patience.
+
+## Setup Visual Studio Code
 
 Visual Studio Code, or just VS Code, is an IDE (integrated development environment). It's like MS Word, but for programmers.
 
-## Create a new project
+### Create a new project
 
 Open VS code. Click Open Folder...
 
@@ -33,7 +37,7 @@ Click Select Folder. VS Code will reload and show your folder and its files on t
 
 ![VS Code explorer](images/vsCode/explorer.png)
 
-## Open terminal
+### Open terminal
 
 You will need a terminal to execute commands in. In VS Code, click Terminal in the top menu, then click New Terminal.
 
@@ -49,13 +53,13 @@ If you aren't using bash and want to switch, click on the down arrow to select t
 
 ![change terminal in VS Code](images/vsCode/changeTerminal.png)
 
-# Get the code
+## Get the code
 
 You now have an empty project in VS Code. You just need the code to add to it.
 
 Fork this repo and clone it. No idea what I just said? I'll walk you through it.
 
-## What is Git?
+### What is Git?
 
 First, some quick background on what Git is. 
 
@@ -65,7 +69,7 @@ That's what Git does. It's a container, or "repository", for files with a "revis
 
 Now let's say you want to work on those files together with someone else. One day, you open the shared file and realize your friend deleted some work you did. Oops. It would've been nice if you could share that revision history. That's what GitHub does. GitHub stores git repositories so people can collaborate on a collection of files.
 
-## Fork
+### Fork
 
 Imagine the madness if anyone and everyone could change the code in the DontBeKoi git repo. People would break it. So, only I can actually change it. You can make a copy though, change that to your heart's content, then submit the changes to me. If I like it, I'll save those changes to the DontBeKoi repo.
 
@@ -81,7 +85,7 @@ Notice how the original repo had URL `https://github.com/snoojie/DontBeKoi`, and
 
 Don't worry about accidentally changing any files in the original repo. You can't. Do whatever you want with this fork. It's 100% yours.
 
-## Clone
+### Clone
 
 You have a fork on GitHub, but still need to get that code into VS Code. You do this by "cloning" the fork you made.
 
@@ -97,7 +101,7 @@ In VS code, you should now see a bunch of folders and files on the left hand sid
 
 Congrats. You got the code onto your computer.
 
-# Install dependencies
+## Install dependencies
 
 Often, projects depend on other projects. That is, us developers use code that other developers have already written. DontBeKoi is no different. 
 
@@ -115,13 +119,13 @@ When it's done, you should see something like this:
 
 Curious how it knows what to get? This project is a node project. All node projects have a file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run. These libraries were downloaded to a new directory `node_modules/`.
 
-# Environment variables
+## Environment variables
 
 This program involves configuration that will be different for everyone. For example, you will be using your own discord server to test your bot with.
 
 In VS Code, there will be a file `.env.sample`. Open it. 
 
-![Sample env file](images/env/sample.png)
+![sample env file](images/env/sample.png)
 
 You need to provide values for each item there. The following sections in the guide will show you how to do that.
 
@@ -129,11 +133,11 @@ First though, you need to make a new env file. This file is, as the name implies
 
 ![empty env file](images/env/empty.png)
 
-# Discord
+## Discord
 
 You can't use the DontBeKoi bot to develop with. Otherwise everyone who uses it would see your changes right away, even if it's broken. You will need to make a new bot. You will also need a discord server to invite your bot to. 
 
-## Create a discord server
+### Create a discord server
 
 Go to https://discord.com/channels/@me and click the plus icon on the left. A dialog will open. Click Create My Own. Click For me and my friends. Enter a name for the server. It can be anything you want. I named mine BoogerBot Spam. Click Create. Your new server will open now.
 
@@ -159,7 +163,7 @@ Go back to your `.env` file in VS Code. Paste the ID to `GUILD_ID`. Generally, y
 
 If you're wondering, yes, the ID in the above image is fake.
 
-## Create a discord bot
+### Create a discord bot
 
 Each discord bot has its own ID and token. Think of them as a username and password. When you sign in to something like discord or your email, you have your own username and password. Similar idea here. If I shared the official DontBeKoi bot's ID and token with you, that would like sharing my email's password with you. Bad news. So, you'll need to make your own bot with its own ID and token.
 
@@ -179,7 +183,7 @@ Back to the browser, click Bot on the left. Click Add Bot on the right. Discord 
 
 And yes, all these values shown in the images are fake. You should keep your `.env` file a secret. You wouldn't share your email password with anyone, right? 
 
-## Invite your discord bot to your discord server
+### Invite your discord bot to your discord server
 
 You have both a discord server and a bot, so it's time to invite your bot to your server. To do that, you need to generate an invite link.
 
@@ -201,7 +205,7 @@ If you go to your discord server, you'll see your bot in the member list. It wil
 
 ![discord server showing the bot is offline in the member list](images/discordBotOffline.png)
 
-# Database
+## Database
 
 DontBeKoi uses a database to store data about discord users and their Google spreadsheets, and also to store all the patterns and kois. The official database uses postgreSQL. You could use another type, but I don't guarantee it will work. Whether your database runs on your computer or elsewhere is up to you. Personally I develop with a database on my own computer, so I am writing this section on how to make a local postgreSQL database. I am assuming you installed postgreSQL with default options and a password of your choosing. If you customized it, or forgot your password, uh, have fun!
 
@@ -257,9 +261,9 @@ Change the port, database names, etc, if you used something different.
 
 Your `.env` file should look something like this now:
 
-![env file with database URL set](images/env/database.png)
+![env file with database URLs set](images/env/database.png)
 
-# Create Google API key
+## Create Google API key
 
 In order to read google spreadsheets, you will need an API key from Google.
 
@@ -299,7 +303,7 @@ At the top, click +Create Credentials, then API key.
 
 A dialog will open with your new Google API key. Copy this value. Go back to your `.env` file. Paste this value to `GOOGLE_API_KEY`. Your `.env` file should now be completely filled out if you've been following this guide in order.
 
-![Google API key set in env file](images/env/complete.png)
+![setting Google API key in env file](images/env/complete.png)
 
 One last thing though, you need to enable Google Sheets API for the Google project. Back in the browser, on the left side, click Enabled APIs & services. At the top, click +Enable APIs and Services.
 
@@ -315,59 +319,45 @@ Finally the setup is done!
 
 # Deploy
 
-There's two ways to deploy. A developer friendly type of deployment, and a production level of deployment. 
+With the setup out of the way, you can finally run the code and use your bot.
 
-## Prod deployment
+## Start the bot
 
-In VS Code terminal, run the following command
-
-```bash
-npm run prod
-```
-
-This may take a while. Your terminal may look like this image below. Wait. Patience.
-
-![npm run prod taking a while to complete](images/npmRunProdWait.png)
-
-Finally you should see messages about the program running. When you see the message `Bot is ready!`, it's running!
-
-![npm run prod finished starting the bot](images/npmRunProdSuccess.png)
-
-If you make any changes to your code, you will need to stop the program and restart it. In VS Code terminal, you can stop the program with Ctrl+C. You will now be able to enter commands in terminal again.
-
-![stopping npm run prod in terminal](images/npmRunProdStop.png)
-
-Now you can start the program again, with the same `npm run prod` command as before. The program will now have your changes.
-
-## Dev deployment
-
-Some developers, like me, get annoyed having to constantly stop and start and stop and start programs. We prefer having the program restart whenever any file changes. Instead of the prod command above, try this command instead:
+In a terminal in VS Code, enter the following command:
 
 ```bash
 npm run dev
 ```
 
-Like the prod version, this will take a while. Just like before, once you see the `Bot is ready!` message, it's ready.
+You terminal may look like the image below. Not very exciting. Patience, it's still chugging along.
 
-![npm run dev](images/npmRunDev.png)
+![executing npm run dev](images/npm/runDevWait.png)
 
-When you make a change to a file and save it, you'll see the program auto detecting that change and restarting. No need to stop the program yourself. 
+Eventually, you'll see messages indicating the program is running. Hopefully, you only see green messages, and eventually you'll get "Bot is ready!".
 
-![npm run dev restarting](images/npmRunDevRestart.png)
+![successful execution of npm run dev](images/npm/runDev.png)
 
-Note, this will only detect changes to file, not new files. If you add a new file, you will need to manually stop the program and start it.
-
-# Interact with the bot
+## Interact with the bot
 
 The program is running, so your bot should be online.
 
-Go to your discord server. Type the slash key `/`. You should see the commands you're familar with, like /who. Congrats! Your bot is running!
+Go to your discord server. Type the slash key `/`. You should see the commands you're familar with, like `/who` and `/google`. Congrats! Your bot is working!
 
-![list of bot commands in discord server](images/botCommands.png)
+![list of bot commands in discord server](images/bot/commandList.png)
 
-# Stop the bot
+## Stop the bot
 
-Your bot will keep running forever. To stop it, in the terminal type Ctrl+C. Alternatively, you can close the terminal.
+Go back to VS Code. You may notice that the terminal looks like it's "hanging". That is, the program never finishes, so you can't execute anymore commands in the terminal. Well, that's true. The program doesn't end. Your bot is only online for as long as your program runs. 
+
+When you want to take your bot offline, click in your type and type Ctrl+C. Generally, if you have any command in a terminal that's just hanging, Ctrl+C will kill it. 
+
+![terminated execution of npm run dev](images/npm/runDevStop.png)
+
+Alternatively, you could also close the terminal.
+
+## Restart the bot
+
+Handy thing about the `npm run dev` command: it knows when you make changes to the program. If you change a file, the bot will automatically restart. We'll see this more later in the [TODO](#TODO) section.
 
 # Create Hello command
 
