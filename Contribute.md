@@ -37,17 +37,17 @@ Click Select Folder. VS Code will reload and show your folder and its files on t
 
 You will need a terminal to execute commands in. In VS Code, click Terminal in the top menu, then click New Terminal.
 
-![New Terminal button in VS Code](images/vsCode/newTerminalButton.png)
+![new Terminal button in VS Code](images/vsCode/newTerminalButton.png)
 
 There will now be a terminal at the bottom of VS Code. 
 
 Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I highlighted where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and "Powershell". Some of the commands shown in this guide may not work in cmd or Powershell. If your commands are not working, make sure you're using bash.
 
-![Highlighting the type of terminal open in VS Code](images/vsCode/terminalType.png)
+![highlighted the type of terminal open in VS Code](images/vsCode/terminalType.png)
 
 If you aren't using bash and want to switch, click on the down arrow to select the terminal you want to use. Click Git Bash.
 
-![Change terminal in VS Code](images/vsCode/changeTerminal.png)
+![change terminal in VS Code](images/vsCode/changeTerminal.png)
 
 # Get the code
 
@@ -73,7 +73,7 @@ That copy is called a fork.
 
 To fork, first login to your GitHub account https://github.com/login then go to this project's GitHub page https://github.com/snoojie/DontBeKoi and click Fork on the top right. 
 
-![Fork button on a git repo in GitHub](images/github/forkButton.png)
+![fork button on a git repo in GitHub](images/github/forkButton.png)
 
 Congrats. You have forked the DontBeKoi git repository.
 
@@ -93,13 +93,13 @@ git clone https://github.com/<YOUR USERNAME>/DontBeKoi.git .
 
 In VS code, you should now see a bunch of folders and files on the left hand side. 
 
-![Cloning a git repo](images/vsCode/gitClone.png)
+![cloning a git repo](images/vsCode/gitClone.png)
 
 Congrats. You got the code onto your computer.
 
 # Install dependencies
 
-Most projects depend on other projects. That is, us developers use code that other developers have already written. DontBeKoi is no different. 
+Often, projects depend on other projects. That is, us developers use code that other developers have already written. DontBeKoi is no different. 
 
 Install the dependencies by entering the following command into the terminal.
 
@@ -111,9 +111,9 @@ This will take a while. Enjoy a coffee. Or don't, coffee is gross. Get some ice 
 
 When it's done, you should see something like this:
 
-![npm install](images/npmInstall.png)
+![Executing npm install](images/npm/install.png)
 
-Curious how it knows what to get? This project is a node project. All node projects have a file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run. These libraries were downloaded to a new directory node_modules/.
+Curious how it knows what to get? This project is a node project. All node projects have a file `package.json`. It lists both dependencies and devDependencies, both of which list the libraries needed for this project. Without those libraries, the project won't run. These libraries were downloaded to a new directory `node_modules/`.
 
 # Environment variables
 
