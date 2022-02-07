@@ -23,7 +23,7 @@ Visual Studio Code, or just VS Code, is an IDE (integrated development environme
 
 Open VS code. Then click Open Folder...
 
-[[images/vsCodeOpenFolder.png]]
+![VS Code main page with Open Folder button](images/vsCodeOpenFolder.png)
 
 Pick whatever folder you want on your computer to save the code to. This should be a new folder with nothing inside it. For the images in this project, I made a new folder called `dontBeKoiFork`, but you can name it whatever you want. 
 
