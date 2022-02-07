@@ -359,9 +359,11 @@ Alternatively, you could also close the terminal.
 
 ## Restart the bot
 
-Handy thing about `npm run dev`: it knows when you make changes to the program. If you change a file, the bot will automatically restart. We'll see this more later in the [TODO](#TODO) section.
+Handy thing about `npm run dev`: it knows when you make changes to the program. If you change a file, the bot will automatically restart.
 
-# Hello World
+Unfortunately, if you create a new file, the program won't restart. It only "watches" existing files for changes. We'll see this more later in the [Program new command](#Program-new-command) section.
+
+# Program new command
 
 Finally, time for programming!
 
@@ -371,11 +373,11 @@ Or not. Let's go over some background first.
 
 ### What is a command?
 
-`/who` and `/google` are called "slash commands". You'll see the word "command" referenced frequently, since the entire point of this guide is to show you how to make a new command.
+`/who` and `/google` are called "slash commands". You'll see the word "command" referenced frequently, since the entire point of this guide is to show you how to program a new command.
 
 ### Goal
 
-This guide will walk you through how to make a new "Hello World" command. "Hello World" refers to starter projects, and is common. They have that name because, well, they print "Hello World!"
+This guide will walk you through how to make a new "Hello World" command. "Hello World" is common among starter projects, as the goal is to print "Hello World!" Can't get much easier.
 
 So, to start with, you will make a `/hello` command. Whenever someone enters that command in discord, your bot will reply with "Hello World!"
 
@@ -387,9 +389,9 @@ The code is in the `src/` directory. All commands are in the `src/commands/` dir
 
 The project is written in TypeScript, hence why the files have the extension `.ts`. If you're unfamilar with TypeScript, but know of JavaScript, think of TypeScript as JavaScript on steroids. Sorta. Kinda. Not really. Sure.
 
-## Hello World command
+## Hello World
 
-Create a new file for the command. Right click the src/commands/ directory, and click New File. Name it `hello.ts`. 
+Create a new file for the new command. Right click the `src/commands/` directory and click New File. Name it `hello.ts`. You can actually name it whatever you want, but I'll be referring to this new file by the `hello.ts` name.
 
 Copy and paste the following text into your new `hello.ts` file.
 
@@ -411,21 +413,19 @@ const HelloCommand: Command = {
 export default HelloCommand;
 ```
 
-![HelloCommand code](images/helloWorldCode.png)
+![HelloCommand code](images/code.png)
 
-### Deploy
+### Run the program
 
-I will go over what is happening here soon. But first, run the program. I recommend using the [[developer deployment method|#Dev-Deployment]] because I'm lazy. By using this command, any changes you make to any file will automatically be deployed to discord without needing to restart the program. So, enter the following command in terminal.
+I will go over what is happening here soon. But first, run the program. You can do so with the following command in terminal:
 
 ```bash
 npm run dev
 ```
 
-![Terminal output of running the program with HelloCommand](images/helloWorldRunning.png)
-
 Wait until you see the message `The bot is ready!`, then go to your discord server. Enter `/hello` and see what happens.
 
-![bot response in discord server to /hello](images/helloWorldResponse.png)
+![bot responds to /hello in discord server with hello world](images/helloWorld/responseInDiscord.png)
 
 Go back to your terminal. You'll notice new messages. Anytime a user interacts with your bot, you'll see who it was, what command they used, and how long it took.
 
