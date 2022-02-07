@@ -508,14 +508,14 @@ const HelloCommand: Command = {
     
     execute: async function (): Promise<string> 
     {
-        return "Hello world!";
+        return "Hello World!";
     }
 };
 
 export default HelloCommand;
 ```
 
-Already, VS Code will tell you there's an error. 
+Already, VS Code is screaming at you that there is an error.
 
 On the left panel with your files, you'll see `hello.ts` is highlighted red. This red highlight signals something is wrong. 
 
@@ -525,9 +525,9 @@ In the file itself, you will see a red squiggly line below the word HelloCommand
 
 In the bottom panel where you have the terminal, there's another tab called Problems. It will now have a number 1 next to it, meaning there's one problem. If you click that tab, you'll see a description of the error.
 
-![error in VS Code](images/helloWorldError.png)
+![error in VS Code](images/helloWorld/error.png)
 
-Recall that a Command must have the name property? That is why you now see an error saying Command requires the name property, but your object is missing it. 
+A Command must have the name property. That is why you now see an error saying Command requires the name property, but your object is missing it. 
 
 For fun, go back to your terminal tab. Save the file and watch your terminal explode. Gross right? Listen to VS Code when it tells you there is a problem. Fix it. Put the name property back in.
 
@@ -548,14 +548,14 @@ const HelloCommand: Command = {
     
     execute: async function (): Promise<string> 
     {
-        return "Hello world!";
+        return "Hello World!";
     }
 };
 
 export default HelloCommand;
 ```
 
-Note that there already is a /who command. That command is defined by the who.ts file. VSCode sees no problem with having two commands of the same name, so it thinks what you are doing is fine. But no, no it is not. You cannot have multiple commands of the same name. That wouldn't make sense. 
+Note that there already is a `/who` command, which is defined by the `who.ts` file. VSCode sees no problem with having two commands of the same name though, so it thinks what you are doing is fine. But no, no it is not. You cannot have multiple commands of the same name. That wouldn't make sense. 
 
 Now save the file. Watch the terminal.
 
@@ -563,13 +563,13 @@ Notice that first red line? It tells you exactly why there is an issue. `Error: 
 
 Hopefully, any error you come across has a descriptive message like that. Unfortunately, some of them won't. If you come across those, let me know.
 
-If you're curious, the darker red lines are the "stacktrace" of an error. It tells you which program file and what line number found the error.
+If you're curious, the greyer red lines are the "stacktrace" of an error. It tells you which program file and what line number found the error.
 
 Fix the name of your HelloCommand. Save the file. It will work again.
 
 ## Command interaction
 
-When a discord user enters `/hello`, they create an "interaction" with your bot. This interaction has tons of information, such as who initiated that interaction. Let's update the HelloCommand to say Hello and that user's name. So, if user Bob enters `/hello`, have the bot respond with "Hello Bob!"
+When someone on discord enters `/hello`, they create an "interaction" with your bot. This interaction has tons of information, such as who initiated that interaction. Let's update the HelloCommand to say Hello and that user's name. So, if user Bob enters `/hello`, have the bot respond with "Hello Bob!"
 
 Remember the execute function? Although we previously showed that function didn't take any parameters, it actually does. It accepts the interaction that triggered it. Add it in.
 
@@ -577,25 +577,21 @@ Remember the execute function? Although we previously showed that function didn'
 execute: async function (interaction: CommandInteraction): Promise<string> 
 ```
 
-You should see a red squiggly under CommandInteraction. Basically, CommandInteraction is an unknown thing. We need to tell this file what CommandInteraction is. At the top of the file, add the following line:
+You should see a red squiggly under CommandInteraction. Basically, CommandInteraction is an unknown thing. We need to specify what CommandInteraction is. At the top of the file, add the following line:
 
 ```Typescript
 import { CommandInteraction } from "discord.js";
 ```
 
-Red squiggly is gone. But, there's a yellow squiggly under interaction. A yellow squiggly is kind of like an error, but not really. It's a warning. Hover over it and it will tell you that the interaction object is never used. Technically that's not an error. You could run the program with that yellow squiggly no problem.
+Red squiggly is gone. But, there's a yellow squiggly under interaction now. A yellow squiggly is kind of like an error, but not really. It's a warning. Hover over it and it will tell you that the interaction object is never used. Technically that's not an error. You could run the program with that yellow squiggly no problem.
 
-But, the project is set up so you can't do that. Sorry. Not really. Try it, save the file and watch the errors in the terminal. Don't like it? Want to run the program anyway? Figure out how then. Don't know how? Too bad.
+But, the project is set up so you can't do that. Sorry. Not really. Try it, save the file and watch the errors in the terminal. Don't like it? Want to run the program anyway becuase it's "only" a warning? Figure out how then. Don't know how? Too bad.
 
-Anyway, let's address this yellow squiggly warning thing by actually using the interaction object. Replace the line `return "Hello World!";` with `return "Hello " + interaction.`.
+Anyway, let's address this yellow squiggly warning thing by actually using the interaction object. Replace the line `return "Hello World!";` with `return "Hello " + interaction.`. Type that in, don't paste it. You'll see a dropdown show up when you type that last period.
 
-![VS Code intellisense](images/vsCodeIntellisense.png)
+![VS Code intellisense](images/vsCode/intellisense.png)
 
- Notice the dropdown that comes up after you type the period. This is a list of all the goodies on the interaction object. Type `user` and you'll see it start to autocomplete. Type another period, and you'll see all the properties on the user object. We want the user's name, so use "username". Your line should look like this:
-
-```Typescript
-return "Hello " + interaction.user.username;
-```
+This dropdown is a list of all the goodies on the interaction object. Type `user` and you'll see it start to autocomplete. Type another period, and you'll see all the properties on the user object. We want the user's name, so use `username`.
 
 Your complete file should now look like this:
 
@@ -620,56 +616,50 @@ export default HelloCommand;
 
 Save the file. Wait until the bot is ready. Go to discord and enter `/hello` and watch the bot say hello to you.
 
-![bot saying Hello boogerBotter in discord](images/helloUser.png)
+![bot saying Hello boogerBotter in discord](images/helloWorld/respondingHelloUser.png)
 
 ## Command options
 
-Sometimes you need to allow a discord user to provide some sort of parameter to the bot. This is called an "option". 
+Sometimes you need to allow a discord user to provide some sort of parameter to the bot. This is called an "option". For example, the `/who` command you are familar with has two options: `color` and `pattern`.
 
-Let's change our Hello command again. Instead of saying Hello to whoever typed `/hello`, have it say hello to someone else. For example, if Bob enters `/hello to:Jen`, the Bob will respond, "Jen, Bob says hello!".
-
-### Exercise
-
-Can you figure out how to change the command so if Bob enters `/hello`, the bot will respond with "Bob says hello!"?
-
-![bot saying "Booger says hello!" in discord](images/helloUserExericse.png)
-
-<details>
-    <summary>Solution</summary>
-
-    ```Typescript
-    import { CommandInteraction } from "discord.js";
-    import { Command } from "../command";
-
-    const HelloCommand: Command = {
-
-        name: "hello",
-
-        description: "Say hello.",
-        
-        execute: async function (interaction: CommandInteraction): Promise<string> 
-        {
-            return interaction.user.username + " says hello!";
-        }
-    };
-
-    export default HelloCommand;
-    ```
-</details>
+Change HelloCommand again. Instead of saying Hello to whoever typed `/hello`, have it say hello to someone else. For example, if Bob enters `/hello to:Jen`, the bot will respond, "Jen, Bob says hello!".
 
 ### Option property
 
 So far, your command only has three properties: name, description, and execute. Those three are required. But, there are additional properties available. One of them is the options property.
 
-Add the following line after the description property:
+Add the following line after the description property.
 
 ```Typescript
 options: [ { name: "to", description: "Who to say hello to. "} ],
 ```
 
-The options property is a list of options. For the Hello command, we only need one option, so our list has only one option. 
+The options property is a list of options. For the HelloCommand, we only need one option, so our list has only one element. 
 
-Each option has two properties: name and description. This is similar to the command properties. The name is what the user types in discord. The description is visible to the user as they type in that option. 
+Each option has two properties: name and description. This is similar to a Command's properties. The name is what the user types in discord. The description is visible to the user as they type in that option. 
+
+Your file should now look like this:
+
+```Typescript
+import { CommandInteraction } from "discord.js";
+import { Command } from "../command";
+
+const HelloCommand: Command = {
+
+    name: "hello",
+
+    description: "Say hello.",
+
+    options: [ { name: "to", description: "Who to say hello to. "} ],
+    
+    execute: async function (interaction: CommandInteraction): Promise<string> 
+    {
+        return "Hello " + interaction.user.username;
+    }
+};
+
+export default HelloCommand;
+```
 
 Save the file. When the bot is ready, go to discord and type "/hello". You'll see the "to" option is now available. Now type "/hello to", and you'll see the description for the to option.
 
@@ -677,7 +667,7 @@ Save the file. When the bot is ready, go to discord and type "/hello". You'll se
 
 Of course, the bot doesn't do anything with whatever you provide to the "to" option. Let's fix that. 
 
-You can get the text the user provided to the "to" option from the interaction object. Replace your execute function with the following.
+You can get the text the user provided to the "to" option from the interaction object. Replace your execute function with the following:
 
 ```Typescript
 execute: async function (interaction: CommandInteraction): Promise<string> 
@@ -691,9 +681,9 @@ In this code snippet, `interaction.options.getString("to")` returns whatever the
 
 Notice though that the line has ` || ""`. Try removing it and see what happens. You'll get the error `Type 'string | null' is not assignable to type 'string'.` We declared our TO object as a string, however the getString method returns a string or null. After all, if you do `interaction.options.getString("gibberish! I am not a real option")`, it'll return null as that's not a real option.
 
-There are several ways around this issue. Doing ` || ""` tells the code that if getString() does not return a valid string, then set TO to an empty string. 
+There are several ways around this issue. Doing ` || ""` tells the code that if getString does not return a valid string, then set TO to an empty string. 
 
-The Hello Command should now look like this:
+Your file should now look like this:
 
 ```Typescript
 import { CommandInteraction } from "discord.js";
