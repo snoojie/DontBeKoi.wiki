@@ -117,17 +117,17 @@ Curious how it knows what to get? This project is a node project. All node proje
 
 # Environment variables
 
-This program involves configuration that will be different for everyone. For example, you will be using your own discord server, not one of mine, to test your bot with.
+This program involves configuration that will be different for everyone. For example, you will be using your own discord server to test your bot with.
 
 In VS Code, there will be a file `.env.sample`. Open it. 
 
-![Sample env file](images/envSample)
+![Sample env file](images/env/sample.png)
 
 You need to provide values for each item there. The following sections in the guide will show you how to do that.
 
-First though, you need to make a new env file. This file is, as the name implies, only a sample. The program doesn't even read it. The program instead looks for `.env` file which you need to make. Create a copy of `.env.sample` and save it as `.env`. You can do this in VS code by clicking on the file `.env.sample`, copying it via Ctrl+C, then pasting via Ctrl+V. This creates `.env copy.sample`. Right click the new `.env copy.sample` file then click Rename. Enter `.env`.
+First though, you need to make a new env file. This file is, as the name implies, only a sample. The program doesn't even read it. The program instead looks for `.env` file which you need to make. Create a copy of `.env.sample` and save it as `.env`. You can do this in VS code by clicking on the file `.env.sample`, copying it via Ctrl+C, then pasting via Ctrl+V. This creates `.env copy.sample` file. Right click on the new file, click Rename, and enter `.env`.
 
-![empty env file](images/emptyEnv.png)
+![empty env file](images/env/empty.png)
 
 # Create a discord server
 
