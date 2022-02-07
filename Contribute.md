@@ -263,7 +263,7 @@ Your `.env` file should look something like this now:
 
 ![env file with database URLs set](images/env/database.png)
 
-## Create Google API key
+## Google API key
 
 In order to read google spreadsheets, you will need an API key from Google.
 
@@ -333,7 +333,7 @@ You terminal may look like the image below. Not very exciting. Patience, it's st
 
 ![executing npm run dev](images/npm/runDevWait.png)
 
-Eventually, you'll see messages indicating the program is running. Hopefully, you only see green messages, and eventually you'll get "Bot is ready!".
+Eventually, you'll see messages indicating the program is running. Hopefully, eventually you'll get the message "Bot is ready!".
 
 ![successful execution of npm run dev](images/npm/runDev.png)
 
@@ -341,15 +341,17 @@ Eventually, you'll see messages indicating the program is running. Hopefully, yo
 
 The program is running, so your bot should be online.
 
-Go to your discord server. Type the slash key `/`. You should see the commands you're familar with, like `/who` and `/google`. Congrats! Your bot is working!
+Go to your discord server. Type the slash key `/`. You should see the commands you're familar with, like `/who` and `/google`.
 
 ![list of bot commands in discord server](images/bot/commandList.png)
+
+Congrats! Your bot is working!
 
 ## Stop the bot
 
 Go back to VS Code. You may notice that the terminal looks like it's "hanging". That is, the program never finishes, so you can't execute anymore commands in the terminal. Well, that's true. The program doesn't end. Your bot is only online for as long as your program runs. 
 
-When you want to take your bot offline, click in your type and type Ctrl+C. Generally, if you have any command in a terminal that's just hanging, Ctrl+C will kill it. 
+When you want to take your bot offline, click in your terminal and type Ctrl+C. Generally, if you have any command in a terminal that's just hanging, Ctrl+C will kill it.
 
 ![terminated execution of npm run dev](images/npm/runDevStop.png)
 
@@ -357,29 +359,33 @@ Alternatively, you could also close the terminal.
 
 ## Restart the bot
 
-Handy thing about the `npm run dev` command: it knows when you make changes to the program. If you change a file, the bot will automatically restart. We'll see this more later in the [TODO](#TODO) section.
+Handy thing about `npm run dev`: it knows when you make changes to the program. If you change a file, the bot will automatically restart. We'll see this more later in the [TODO](#TODO) section.
 
-# Create Hello command
+# Hello World
 
 Finally, time for programming!
 
+## Background
+
 Or not. Let's go over some background first.
 
-In this guide, we will make a Hello command. If someone on discord types
+### What is a command?
 
-```
-/hello to:Bob
-```
+`/who` and `/google` are called "slash commands". You'll see the word "command" referenced frequently, since the entire point of this guide is to show you how to make a new command.
 
-then the bot will respond with `Hello Bob!`
+### Goal
 
-## Project structure.
+This guide will walk you through how to make a new "Hello World" command. "Hello World" refers to starter projects, and is common. They have that name because, well, they print "Hello World!"
 
-All code is in the src/ directory. All commands are in the src/commands/ directory. Each file there represents one command. In the image below, you can see there are two commands: `who` and `google`.
+So, to start with, you will make a `/hello` command. Whenever someone enters that command in discord, your bot will reply with "Hello World!"
 
-![src and src/commands directory](images/src.png)
+### Project structure.
 
-These files have extension `.ts` because they are TypeScript files. The entire project is written in TypeScript. You may have heard of JavaScript before; TypeScript is basically JavaScript on steroids. Sorta. Kinda. Sure.
+The code is in the `src/` directory. All commands are in the `src/commands/` directory. Each file there represents one command. In the image below, you can see there are two commands: `who` and `google`.
+
+![src and src/commands directory](images/vsCode/src.png)
+
+The project is written in TypeScript, hence why the files have the extension `.ts`. If you're unfamilar with TypeScript, but know of JavaScript, think of TypeScript as JavaScript on steroids. Sorta. Kinda. Not really. Sure.
 
 ## Hello World command
 
