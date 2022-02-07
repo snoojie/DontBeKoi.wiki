@@ -1,5 +1,7 @@
 This guide will walk you through on how to run the DontBeKoi program locally so you can develop on it and make changes. 
 
+The guide is written for new/junior devs. Note that although I do work as a software engineer, I only make discord bots as a hobby. There may be some bad practices here. Feel free to call them out.
+
 # Prerequisites
 
 Install the following programs:
