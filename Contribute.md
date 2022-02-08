@@ -4,10 +4,17 @@ The guide is written for new/junior devs. Note that although I do work as a soft
 
 # Prerequisites
 
+## Programs
+
 Install the following programs:
 
+- [Git](https://git-scm.com/downloads)
 - [Visual Studio Code](https://code.visualstudio.com/download)
-- [PostgreSQL](https://www.postgresql.org/download/windows/)
+- [PostgreSQL](https://www.postgresql.org/download/)
+
+Choosing the default option on each program is fine. When you set your password for PostgreSQL, don't forget it.
+
+## Accounts
 
 You will also need to have the following accounts:
 
@@ -45,7 +52,7 @@ You will need a terminal to execute commands in. In VS Code, click Terminal in t
 
 There will now be a terminal at the bottom of VS Code. 
 
-Side note: I use Git Bash as my terminal. I don't recall if this is default or not for VS Code. In the image below I highlighted where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and "Powershell". Some of the commands shown in this guide may not work in cmd or Powershell. If your commands are not working, make sure you're using bash.
+Side note: I use Git Bash as my terminal. In the image below I highlighted where VS Code tells me that this is "bash". Other common options are "cmd" for Command Prompt, and "Powershell". Some of the commands shown in this guide may not work in cmd or Powershell. If your commands are not working, make sure you're using bash.
 
 ![highlighted the type of terminal open in VS Code](images/vsCode/terminalType.png)
 
