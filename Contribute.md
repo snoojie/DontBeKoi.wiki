@@ -9,6 +9,7 @@ The guide is written for new/junior devs. Note that although I do work as a soft
 Install the following programs:
 
 - [Git](https://git-scm.com/downloads)
+- [NodeJS](https://nodejs.org)
 - [Visual Studio Code](https://code.visualstudio.com/download)
 - [PostgreSQL](https://www.postgresql.org/download/)
 
