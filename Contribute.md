@@ -13,7 +13,37 @@ Install the following programs:
 - [Visual Studio Code](https://code.visualstudio.com/download)
 - [PostgreSQL](https://www.postgresql.org/download/)
 
-Choosing the default option on each program is fine. When you set your password for PostgreSQL, don't forget it.
+Choosing the default option on each program is fine.
+
+### PostgreSQL
+
+When you install PostgreSQL, you'll need to create a password. Don't forget it. 
+
+After it is installed, you will need to add psql to your PATH.
+
+These instructions assume you're using Windows. 
+
+First, let's find where psql was installed on your computer. For me, it's `C:\Program Files\PostgreSQL\14\bin`. If the version of PostgreSQL you installed is not 14, change that number.
+
+Note the PostgreSQL site told you what you installed. In the image below, if you installed this version, you got version 14. 
+
+![install PostgreSQL](images/install/postgreSqlVersion.png)
+
+Now that you know where psql was installed to, you need to add it to your path. Click on the search icon on the bottom left of your screen, then search "environment variables". You should see a result for editting system environment variables. 
+
+![windows search for editting system environment variables](images/windows//searchEnvironmentVariables.png)
+
+Click that. You'll get a popup called System Properties. At the bottom, click Environment Variables...
+
+![system properties popup with environment variables button highlighted](images/windows/systemProperties.png)
+
+A new popup, called Environment Variables, will open. The bottom half shows your system variables. In that list you'll see `Path` on the left. Double click on `Path`.
+
+Yay more popups! On the right side, click New. Enter the directory your psql was installed to.
+
+![windows path includes psql directory](images/windows/psqlInPath.png)
+
+Click Ok. That popup will close. Click OK. All the popups should be gone now.
 
 ## Accounts
 
