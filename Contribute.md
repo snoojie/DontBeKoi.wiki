@@ -343,7 +343,7 @@ A dialog will open with your new Google API key. Copy this value. Go back to you
 
 ![setting Google API key in env file](images/env/complete.png)
 
-One last thing though, you need to enable Google Sheets API for the Google project. Back in the browser, on the left side, click Enabled APIs & services. At the top, click +Enable APIs and Services.
+One last thing though, you need to enable Google Sheets API for the Google project. Back in the browser, on the left side, click Enabled APIs & services (note it may say "Dashboard" instead). At the top, click +Enable APIs and Services.
 
 ![enable API and services button in Google console](images/google/enableApi.png)
 
