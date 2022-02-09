@@ -451,6 +451,8 @@ const HelloCommand: Command = {
 export default HelloCommand;
 ```
 
+Press Ctrl+S to save the file.
+
 ### Run the program
 
 I will go over what is happening here soon. But first, run the program. You can do so by entering the following in the terminal:
